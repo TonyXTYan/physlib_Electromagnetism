@@ -1,0 +1,31 @@
+# Working on physlib_Electromagnetism
+
+Read the [README](README.md) and [memory index](.ai/memory/MEMORY.md), then only the records needed
+for the task. This library is for reusable physics. Proofs specific to a numerical algorithm stay
+with [EMKit](https://github.com/TonyXTYan/EMKit).
+
+## Proofs
+
+- Check Mathlib, the pinned [Physlib fork](https://github.com/TonyXTYan/physlib), upstream proposals
+  and the related libraries before designing a proof. Prefer imports over copied code.
+- Keep the Lean, Mathlib and Physlib pins aligned with the sibling libraries. Route changes to
+  Physlib itself through the fork.
+- Make the hypotheses explicit in the docstring, README and pull request. Check that they are
+  satisfiable. State units, orientation, field conventions, regularity and the treatment of sources.
+- No `sorry`, `native_decide` or added axioms. Only `propext`, `Classical.choice` and `Quot.sound` are
+  allowed. Give new Lean files the sibling Apache 2.0 header and import each module in
+  `PhyslibElectromagnetism.lean`.
+
+## Changes and records
+
+- After initial setup, work on a branch such as `formalise/<topic>`, `fix/<topic>` or `docs/<topic>`.
+  Open a pull request. Merge only with passing checks and Tony's agreement. Update branches one
+  at a time because they share the root import list and generated documentation.
+- Keep changes focused. Ask before hard-to-reverse choices. Write in British English.
+- Keep open questions in `.ai/memory/project_<topic>.md`. When requested or accepted, record a decision
+  and its reason in `.ai/memory/results/<yyyy-mm-dd>-<topic>.md` with `date` and `status: settled` in
+  the front matter. Update the index with one line per file.
+- Move superseded decisions to `.ai/memory/deprecated/` with a dated note linking the replacement
+  and explaining why. Preserve the history. Keep useful session notes in `.ai/sessions/<yyyy-mm-dd>-<topic>/`.
+- All records are public. Keep private project names, local paths, credentials and unpublished data
+  out of files, commits and pull requests.
