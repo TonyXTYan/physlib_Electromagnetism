@@ -4,6 +4,22 @@ Read the [README](README.md) and [memory index](.ai/memory/MEMORY.md), then only
 for the task. This library is for reusable physics. Proofs specific to a numerical algorithm stay
 with [EMKit](https://github.com/TonyXTYan/EMKit).
 
+## Build and check
+
+Look up existing results in the [survey](scout/README.md). Keep its upstream inventory separate
+from [our generated reference](docs/README.md). See the survey for the optional full dependency audit.
+
+```sh
+lake exe cache get
+lake build
+lake env lean scripts/CheckAxioms.lean
+lake env lean --run scripts/AgentDocs.lean
+```
+
+Include the final axiom-check line with each result. Regenerate and commit `docs/` when the
+statements, docstrings or import list change. The generator removes stale pages. Keep handwritten
+material outside `docs/`. CI checks the build, axioms and reference on pushes and pull requests.
+
 ## Proofs
 
 - Check Mathlib, the pinned [Physlib fork](https://github.com/TonyXTYan/physlib), upstream proposals

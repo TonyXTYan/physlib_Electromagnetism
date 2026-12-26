@@ -1,0 +1,5 @@
+name	kind	page	source	summary
+PhyslibElectromagnetism.vacuumImpedance	def	docs/PhyslibElectromagnetism/Vacuum/Impedance.md	PhyslibElectromagnetism/Vacuum/Impedance.lean	The vacuum impedance Z₀ = μ₀ c, in ohms when the inputs are in SI units.
+PhyslibElectromagnetism.vacuumImpedance_pos	theorem	docs/PhyslibElectromagnetism/Vacuum/Impedance.md	PhyslibElectromagnetism/Vacuum/Impedance.lean	Positive material constants in `FreeSpace` give a positive impedance.
+PhyslibElectromagnetism.vacuumImpedance_sq	theorem	docs/PhyslibElectromagnetism/Vacuum/Impedance.md	PhyslibElectromagnetism/Vacuum/Impedance.lean	The square of the vacuum impedance is μ₀ / ε₀.
+PhyslibElectromagnetism.vacuumImpedance_eq_one_div	theorem	docs/PhyslibElectromagnetism/Vacuum/Impedance.md	PhyslibElectromagnetism/Vacuum/Impedance.lean	The alternative expression 1 / (ε₀ c) agrees with μ₀ c.
