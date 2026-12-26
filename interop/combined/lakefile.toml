@@ -1,0 +1,29 @@
+name = "Interop"
+defaultTargets = ["Combined"]
+
+[[require]]
+name = "PhyslibElectromagnetism"
+path = "../.."
+
+[[require]]
+name = "PhyslibQuantumMechanics"
+path = "../../../physlib_QuantumMechanics"
+
+[[require]]
+name = "PhyslibQuantumOptics"
+path = "../../../physlib_QuantumOptics"
+
+[[require]]
+name = "PhysLib_Relativity"
+path = "../../../physlib_Relativity"
+
+[[require]]
+name = "PhyslibStatisticalMechanics"
+path = "../../../physlib_StatisticalMechanics"
+
+[[require]]
+name = "PhyslibColdAtoms"
+path = "../../../physlib_ColdAtoms"
+
+[[lean_lib]]
+name = "Combined"

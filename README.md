@@ -8,10 +8,12 @@ as the other `physlib_*` libraries.
 The [field guide](scout/physlib.md) explains the assumptions behind Maxwell's equations, gauge transformations,
 waves and singular sources. It distinguishes results at the pin from newer upstream work.
 
-**[Search the external theorem catalogue](interop/README.md)** for TauCeti, Atlas Coelestis,
-Maxwell 1865, Lean4EM and OpenAI Math. Try `python3 interop/catalogue.py search flux`.
-The [programme tracker](https://github.com/TonyXTYan/physlib_Electromagnetism/issues/2)
-links the six libraries and their first reuse targets.
+**[Search the theorem catalogue](interop/README.md)** for external proofs and their uses in
+the six physics libraries. Try `python3 -B interop/catalogue.py search Doppler`.
+A [separate Lake project](interop/README.md#use-all-six-libraries-together) combines the
+beam, phasor, scattering, boost and oscillator results. The
+[programme tracker](https://github.com/TonyXTYan/physlib_Electromagnetism/issues/2)
+links the six pull requests.
 
 ## What this library proves
 

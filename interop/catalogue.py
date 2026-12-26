@@ -10,11 +10,22 @@ import re
 import subprocess
 import tempfile
 
+if __package__:
+    from . import family
+else:
+    import family
+
 HERE = Path(__file__).resolve().parent
 HOST = HERE.parent
 PROJECTS = json.loads((HERE / "projects.json").read_text(encoding="utf-8"))
+COMBINED = HERE / "combined"
+LIBRARIES = json.loads((COMBINED / "sources.json").read_text(encoding="utf-8"))
+SOURCES = {**PROJECTS, **LIBRARIES}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 SHA = re.compile(r"[0-9a-f]{40}")
+COMBINED_THEOREMS = {"PhyslibInterop." + name for name in (
+    "gap_ordinary", "boosted_gap", "carrier_eq_phasor", "beam_vacuumPhoton", "photon_gap",
+)}
 
 
 def require(ok, message):
@@ -47,14 +58,31 @@ def catalogue():
     return rows
 
 
+def bridges():
+    with (HERE / "bridges.tsv").open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f, delimiter="\t"))
+    expected = set(LIBRARIES) | {"tau", "lean4em"}
+    require({r["project"] for r in rows} == expected, "incomplete family catalogue")
+    require({SOURCES[r["project"]]["repo"].split("/")[-1]
+             for r in rows if r["evidence"] == "bridge"} == family.REQUIRED,
+            "missing sibling bridge")
+    for r in rows:
+        p = SOURCES[r["project"]]
+        require(SHA.fullmatch(p["rev"]) and SHA.fullmatch(p["reviewed"]["LICENSE"]),
+                f'{p["name"]}: missing revision or licence review')
+        require(all(r.values()) and int(r["line"]) > 0 and r["evidence"] in {"bridge", "import"},
+                f"bad bridge row {r}")
+    return rows
+
+
 def path_for(p, module):
-    prefix = p.get("vendor", {}).get(module.split(".")[0], p["root"])
+    prefix = p.get("vendor", {}).get(module.split(".")[0], p.get("root", ""))
     return str(Path(prefix) / (module.replace(".", "/") + ".lean"))
 
 
 def search(rows, words):
     for r in rows:
-        p = PROJECTS[r["project"]]
+        p = SOURCES[r["project"]]
         text = " ".join([*r.values(), p["name"], p["licence"]]).casefold()
         if all(w.casefold() in text for w in words):
             print(f'{r["name"]} [{p["name"]}, {r["evidence"]}, {p["licence"]}]')
@@ -128,6 +156,8 @@ def validate_source(key, p, rows, repo):
 
 def check_axioms(rows, bridge, env):
     expected = {r["name"]: r["module"] for r in rows if r["evidence"] != "source"}
+    require(len(expected) == sum(r["evidence"] != "source" for r in rows),
+            "duplicate theorem in audit")
     modules = sorted(set(expected.values()) | {bridge})
     output = subprocess.check_output(["lean", "--run", "scout/Inventory.lean", *modules],
                                      cwd=HOST, env=env, text=True)
@@ -146,8 +176,81 @@ def check_axioms(rows, bridge, env):
         require(not extra, f"{name}: forbidden axioms {extra}")
         print(f'{name}: {r["axioms"] or "no axioms"}')
     require(local, "no bridge theorems checked")
+    if bridge == "Combined":
+        require(COMBINED_THEOREMS <= local, f"missing combined results {COMBINED_THEOREMS - local}")
     require(found and found == expected.keys(), f"missing imports {expected.keys() - found}")
-    print(f"Checked {len(found)} external and {len(local)} bridge theorems")
+    print(f"Checked {len(found)} imported and {len(local)} local theorems")
+
+
+def combined_paths():
+    """Only the six sibling packages may be replaced by path dependencies."""
+    projects, external = family.check(HOST.parent)
+    require((COMBINED / "lean-toolchain").read_text().strip() ==
+            (HOST / "lean-toolchain").read_text().strip(), "combined toolchain mismatch")
+    manifest = (COMBINED / "lake-manifest.json").read_bytes()
+    resolved = pins(manifest)
+    require(resolved.keys() == projects.keys() | external.keys(), "unexpected combined packages")
+    paths = {}
+    for entry in json.loads(manifest)["packages"]:
+        key = entry["name"]
+        if key in projects:
+            path = (COMBINED / entry.get("dir", "")).resolve()
+            require(entry["type"] == "path" and path == (HOST.parent / projects[key]).resolve(),
+                    f"{key}: expected sibling checkout")
+        else:
+            path = COMBINED / ".lake/packages" / key
+            url, rev, subdir = resolved[key]
+            require(entry["type"] == "git" and (url, subdir, rev) == external[key]
+                    and family.checkout_head(path) == rev, f"{key}: combined pin mismatch")
+        paths[key] = path
+    return paths, resolved
+
+
+def check_module_owners(paths):
+    """Detect one package shadowing another on the compiled module search path."""
+    owners = {}
+    for package, directory in paths.items():
+        base = directory / ".lake/build/lib/lean"
+        for file in base.rglob("*.olean"):
+            module = file.relative_to(base)
+            owner = owners.setdefault(module, package)
+            require(owner == package, f"{module} belongs to both {owner} and {package}")
+    print(f"{len(owners)} compiled module paths, no duplicates")
+
+
+def check_combined(rows):
+    """Check source links, licences and transitive axioms at the combined resolution."""
+    require(str(COMBINED / ".lake/build/lib/lean") in os.environ.get("LEAN_PATH", "").split(os.pathsep),
+            "run with lake env from interop/combined")
+    paths, resolved = combined_paths()
+    check_module_owners({**paths, "Interop": COMBINED})
+    for key in sorted({r["project"] for r in rows}):
+        p = SOURCES[key]
+        package = p.get("package", "maxwell_helmholtz" if key == "lean4em" else key)
+        directory = paths[package]
+        if resolved[package][1]:
+            require(resolved[package][:2] == ("https://github.com/" + p["repo"], p["rev"]),
+                    f"{key}: source changed")
+        files = {f.name for f in directory.iterdir()
+                 if f.name.upper().startswith(("NOTICE", "LICENCE", "LICENSE"))}
+        require(files == set(p["reviewed"]), f"{key}: review licence and notice files again")
+        for file, digest in p["reviewed"].items():
+            blob = subprocess.check_output(["git", "hash-object", file], cwd=directory, text=True)
+            require(blob.strip() == digest, f"{key}: changed {file}")
+        for r in rows:
+            if r["project"] != key:
+                continue
+            path = path_for(p, r["module"])
+            source = (directory / path).read_bytes()
+            original = subprocess.check_output(
+                ["git", "--no-replace-objects", "show", f'{p["rev"]}:{path}'], cwd=directory)
+            require(original == source, f"{key}: source differs from permalink for {path}")
+            lines = source.decode().splitlines()
+            line = int(r["line"])
+            require(line <= len(lines) and r["name"].split(".")[-1] in lines[line - 1],
+                    f'{r["name"]}: stale source location')
+        print(f'{p["name"]} {p["rev"][:12]} {p["licence"]}')
+    check_axioms(rows, "Combined", os.environ)
 
 
 def probe(key, repo, rows, port):
@@ -191,6 +294,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("search").add_argument("words", nargs="*")
+    sub.add_parser("combined", help="check all six libraries in one compiled Lake project")
     audit = sub.add_parser("audit")
     audit.add_argument("key", choices=PROJECTS)
     audit.add_argument("repo", nargs="?", type=Path)
@@ -198,7 +302,12 @@ def main():
     args = parser.parse_args()
     rows = catalogue()
     if args.action == "search":
-        search(rows, args.words)
+        search(rows + bridges(), args.words)
+    elif args.action == "combined":
+        # The two Lean4EM results probed here are direct imports in Quantum Optics.
+        imported = [r for r in rows if r["project"] in {"tau", "lean4em", "maxwell"}
+                    and r["evidence"] != "source"]
+        check_combined(imported + bridges())
     else:
         probe(args.key, args.repo, rows, args.port)
 

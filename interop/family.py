@@ -94,6 +94,7 @@ def check(root):
             print(f"warning: {source} pins {projects[name]} at {rev[:12]}, "
                   f"checkout HEAD is {head[:12]}")
     print(f"{len(projects)} checkouts, {toolchain}, {len(pins)} compatible Git pins")
+    return projects, {name: pin for name, (pin, _) in pins.items() if name not in projects}
 
 
 if __name__ == "__main__":
