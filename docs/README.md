@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-7 theorems and 2 definitions (with structures and instances) in
-2 files.
+9 theorems and 5 definitions (with structures and instances) in
+3 files.
 
 **How to find something**
 
@@ -36,6 +36,7 @@ they are out of date.
 `Interop/`
 
 - [The Coulomb potential from TauCeti's fundamental solution](PhyslibElectromagnetism/Interop/Coulomb.md): `PhyslibElectromagnetism.Interop.Coulomb`, 4 theorems, 1 definition
+- [Charge balance for the corrected Maxwell equations](PhyslibElectromagnetism/Interop/MaxwellBox.md): `PhyslibElectromagnetism.Interop.MaxwellBox`, 2 theorems, 3 definitions
 
 `Vacuum/`
 

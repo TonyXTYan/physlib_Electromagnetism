@@ -22,3 +22,9 @@ rev = "aa3cfad1274c06cff25f2b58848498b3c3f68d0f"
 
 [[lean_lib]]
 name = "PhyslibElectromagnetism"
+
+# Keep the direct Physlib pin above when importing MaxwellLean's bridge.
+[[require]]
+name = "MaxwellLean"
+git = "https://github.com/kitdev-ai/maxwell-1865-lean"
+rev = "9e4533ed83b00f6dd12a44c47940892a81216342"

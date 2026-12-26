@@ -24,6 +24,15 @@ at a and compactly supported C² test function f on ℝ³ it gives
 ∫ Δf(x) V(x) dx = −(q/ε₀) f(a). The test may be nonzero at a.
 The potential at the pole has no pointwise physical interpretation.
 
+### Charge conservation
+
+The [Maxwell bridge](docs/PhyslibElectromagnetism/Interop/MaxwellBox.md) uses the corrected
+1873 equations at rest with μ, k > 0, smooth potentials, charge density and conduction
+current. In Physlib's conventions μ₀ = 4πμ and ε₀ = 1/k. The outward current through an
+ordered coordinate box equals the negative integral of the time derivative of charge
+density. The derivative stays inside the integral. In the example with density exp(t)
+and current (−x exp(t), 0, 0), the unit cube has outward current −exp(t).
+
 ### Vacuum impedance
 
 The first build checks a small example against Physlib's `Electromagnetism.FreeSpace`, which carries
@@ -43,7 +52,8 @@ The axiom check permits only `propext`, `Classical.choice` and `Quot.sound`.
 ## Build and use
 
 Lean and Mathlib are both pinned to v4.36.0. TauCeti uses the same revision as
-the Quantum Optics library. From the repository root, run
+the Quantum Optics library. MaxwellLean uses our direct Physlib dependency.
+See the [licence and compatibility checks](interop/README.md). From the repository root, run
 
 ```sh
 lake exe cache get

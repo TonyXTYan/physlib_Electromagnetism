@@ -12,7 +12,8 @@
       "LICENSE": "8dada3edaf50dbc082c9a125058f25def75e625a"
     },
     "modules": [],
-    "bridge": "PhyslibElectromagnetism.Interop.Coulomb"
+    "bridge": "PhyslibElectromagnetism.Interop.Coulomb",
+    "package": "TauCeti"
   },
   "atlas": {
     "name": "Atlas Coelestis",
@@ -54,17 +55,10 @@
       "LICENSE": "9448d8e31c7a3efe11444582652210d7fbc1e500",
       "NOTICE": "05b0317bee78f46d8e2f8fa575c575b30a74efcc"
     },
-    "modules": [
-      "MaxwellLean.Calculus",
-      "MaxwellLean.VectorCalculus",
-      "MaxwellLean.VectorIdentities",
-      "MaxwellLean.Maxwell1865",
-      "MaxwellLean.Maxwell1865Full",
-      "MaxwellLean.Gauge",
-      "MaxwellLean.Heaviside",
-      "MaxwellLean.PhyslibBridge"
-    ],
-    "bridge": "MaxwellBox"
+    "modules": [],
+    "bridge": "PhyslibElectromagnetism.Interop.MaxwellBox",
+    "package": "MaxwellLean",
+    "hostPhyslib": "9e41c325e7102c87ca15c8f293f622672c34a3e3"
   },
   "lean4em": {
     "name": "Lean4EM",

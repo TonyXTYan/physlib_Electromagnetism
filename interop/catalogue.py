@@ -38,7 +38,9 @@ def catalogue():
         require(key in PROJECTS and all(r.values()) and int(r["line"]) > 0, f"bad row {r}")
         require((key, name) not in seen, f"duplicate {name}")
         seen.add((key, name))
-        expected = {"tau": "import", "openai": "port"}.get(key, "probe")
+        expected = "port" if key == "openai" else "probe"
+        if "package" in PROJECTS[key]:
+            expected = "import"
         require(stage in {"source", expected}, f"{name}: invalid evidence")
         if stage in {"port", "probe"}:
             require(r["module"] in PROJECTS[key]["modules"], f"{name}: missing probe")
@@ -104,14 +106,22 @@ def validate_source(key, p, rows, repo):
         conflicts.append("Lean")
     if p.get("vendoredPhyslib"):
         conflicts.append("vendored Physlib")
-    if key == "tau":
-        require(host["TauCeti"] == ("https://github.com/" + p["repo"], rev, None),
-                "TauCeti dependency changed")
+    if "package" in p:
+        package = p["package"]
+        require(host.get(package) == ("https://github.com/" + p["repo"], rev, None),
+                f"{package} dependency changed")
+        if "hostPhyslib" in p:
+            require(host.get("Physlib") == ("https://github.com/TonyXTYan/physlib",
+                    p["hostPhyslib"], None), "unreviewed Physlib override")
+            require(deps.get("Physlib") == ("https://github.com/leanprover-community/physlib",
+                    p["physlib"], None), "unreviewed upstream Physlib source")
+            conflicts = [item for item in conflicts if item != "Physlib"]
+            print(f'{package} uses host Physlib {p["hostPhyslib"][:12]} instead of {p["physlib"][:12]}')
         require(not conflicts, "incompatible dependency pins: " + ", ".join(conflicts))
-        require(git("rev-parse", "HEAD").decode().strip() == rev, "wrong TauCeti checkout")
-        require(not git("status", "--porcelain", "--", "TauCeti", "LICENSE",
-                        "lean-toolchain", "lake-manifest.json"), "dirty TauCeti sources")
-    print(f'{p["name"]} {rev[:12]} {p["licence"]} | pin differences: '
+        require(git("rev-parse", "HEAD").decode().strip() == rev, f"wrong {package} checkout")
+        require(not git("status", "--porcelain", "--", package, package + ".lean", *p["reviewed"],
+                        "lean-toolchain", "lake-manifest.json"), f"dirty {package} sources")
+    print(f'{p["name"]} {rev[:12]} {p["licence"]} | remaining pin differences: '
           + (", ".join(conflicts) or "none"), flush=True)
     return read
 
@@ -143,12 +153,12 @@ def check_axioms(rows, bridge, env):
 def probe(key, repo, rows, port):
     p = PROJECTS[key]
     rows = [r for r in rows if r["project"] == key]
-    if key == "tau":
-        repo = HOST / ".lake/packages/TauCeti"
+    if "package" in p:
+        repo = HOST / ".lake/packages" / p["package"]
     require(repo and os.environ.get("LEAN_PATH"), "use lake env and supply a source repository")
     require(not port or key == "openai", "--port only applies to openai")
     read = validate_source(key, p, rows, repo)
-    if key == "tau":
+    if "package" in p:
         check_axioms(rows, p["bridge"], os.environ)
         return
 
