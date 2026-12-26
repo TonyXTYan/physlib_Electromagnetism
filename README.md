@@ -8,7 +8,23 @@ as the other `physlib_*` libraries.
 The [field guide](scout/physlib.md) explains the assumptions behind Maxwell's equations, gauge transformations,
 waves and singular sources. It distinguishes results at the pin from newer upstream work.
 
+**[Search the external theorem catalogue](interop/README.md)** for TauCeti, Atlas Coelestis,
+Maxwell 1865, Lean4EM and OpenAI Math. Try `python3 interop/catalogue.py search flux`.
+The [programme tracker](https://github.com/TonyXTYan/physlib_Electromagnetism/issues/2)
+links the six libraries and their first reuse targets.
+
 ## What this library proves
+
+### Electrostatics
+
+The [Coulomb bridge](docs/PhyslibElectromagnetism/Interop/Coulomb.md) uses
+`Space.basis.repr` to identify Physlib's stationary point-charge potential with
+TauCeti's translated Newtonian kernel scaled by q/ε₀. For any signed charge q
+at a and compactly supported C² test function f on ℝ³ it gives
+∫ Δf(x) V(x) dx = −(q/ε₀) f(a). The test may be nonzero at a.
+The potential at the pole has no pointwise physical interpretation.
+
+### Vacuum impedance
 
 The first build checks a small example against Physlib's `Electromagnetism.FreeSpace`, which carries
 positive ε₀ and μ₀ and defines c = 1/√(ε₀μ₀). With SI inputs the impedance is in ohms.
@@ -26,7 +42,8 @@ The axiom check permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Build and use
 
-Lean and Mathlib are both pinned to v4.36.0. From the repository root, run
+Lean and Mathlib are both pinned to v4.36.0. TauCeti uses the same revision as
+the Quantum Optics library. From the repository root, run
 
 ```sh
 lake exe cache get
@@ -49,6 +66,8 @@ rev = "main"
 import PhyslibElectromagnetism
 
 #check @PhyslibElectromagnetism.vacuumImpedance_sq
+#check @PhyslibElectromagnetism.pointParticle_scalarPotential_eq_coulombPotential
+#check @PhyslibElectromagnetism.integral_laplacian_mul_coulombPotential
 ```
 
 The [build](.github/workflows/build.yml) checks the library, axioms and generated reference.

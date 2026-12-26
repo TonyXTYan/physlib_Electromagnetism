@@ -1,0 +1,113 @@
+{
+  "tau": {
+    "name": "TauCeti",
+    "repo": "TonyXTYan/TauCeti",
+    "rev": "aa3cfad1274c06cff25f2b58848498b3c3f68d0f",
+    "root": "",
+    "lean": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "physlib": null,
+    "licence": "Apache-2.0",
+    "reviewed": {
+      "LICENSE": "8dada3edaf50dbc082c9a125058f25def75e625a"
+    },
+    "modules": [],
+    "bridge": "PhyslibElectromagnetism.Interop.Coulomb"
+  },
+  "atlas": {
+    "name": "Atlas Coelestis",
+    "repo": "sherrylixuecheng/atlas-coelestis",
+    "rev": "6960ba25e98c41bb3cc3f0c26fa5bdd84070beb9",
+    "root": "",
+    "lean": "leanprover/lean4:v4.37.0-rc2",
+    "mathlib": "0c200c9b54fe785fbaeea52be8f47c60245788bc",
+    "physlib": null,
+    "licence": "Apache-2.0",
+    "reviewed": {
+      "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "vendor/stoodfast-lean/LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "vendor/stoodfast-lean/PORTING.md": "05a8b31921163a6aa344ec62837fa030d28d742c",
+      "vendor/physlib/LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "vendor/physlib/PORTING.md": "1da030ecc562464d54e9c24f33829ba33f3e997f"
+    },
+    "modules": [
+      "Coelestis.Electromagnetism.CoulombCenteredSphereFlux",
+      "Stoodfast.Fields.Optics.Fresnel",
+      "Coelestis.Electromagnetism.Fresnel"
+    ],
+    "bridge": "AtlasFlux",
+    "vendor": {
+      "Stoodfast": "vendor/stoodfast-lean"
+    },
+    "vendoredPhyslib": "b320f771607dc3847f104dab4056110f38ae57da"
+  },
+  "maxwell": {
+    "name": "Maxwell 1865",
+    "repo": "kitdev-ai/maxwell-1865-lean",
+    "rev": "9e4533ed83b00f6dd12a44c47940892a81216342",
+    "root": "",
+    "lean": "leanprover/lean4:v4.36.0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "physlib": "3a61c790632fbb863b1a9a0f42cb9ff83a46af4f",
+    "licence": "Apache-2.0",
+    "reviewed": {
+      "LICENSE": "9448d8e31c7a3efe11444582652210d7fbc1e500",
+      "NOTICE": "05b0317bee78f46d8e2f8fa575c575b30a74efcc"
+    },
+    "modules": [
+      "MaxwellLean.Calculus",
+      "MaxwellLean.VectorCalculus",
+      "MaxwellLean.VectorIdentities",
+      "MaxwellLean.Maxwell1865",
+      "MaxwellLean.Maxwell1865Full",
+      "MaxwellLean.Gauge",
+      "MaxwellLean.Heaviside",
+      "MaxwellLean.PhyslibBridge"
+    ],
+    "bridge": "MaxwellBox"
+  },
+  "lean4em": {
+    "name": "Lean4EM",
+    "repo": "SheenaAsuka/Lean4EM",
+    "rev": "ea1eae85a532908b0585b1697b163cabf729b8c1",
+    "root": "",
+    "lean": "leanprover/lean4:v4.33.0",
+    "mathlib": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "physlib": null,
+    "licence": "MIT",
+    "reviewed": {
+      "LICENSE": "3929b67b1293d1ac5039f256fecc617e947a1577"
+    },
+    "modules": [
+      "MaxwellHelmholtz.Geometry",
+      "MaxwellHelmholtz.PartialDerivative",
+      "MaxwellHelmholtz.VectorOperators",
+      "MaxwellHelmholtz.VectorIdentities",
+      "MaxwellHelmholtz.AnalyticBridge",
+      "MaxwellHelmholtz.MaxwellSystem",
+      "MaxwellHelmholtz.ElectricHelmholtz",
+      "MaxwellHelmholtz.MagneticHelmholtz"
+    ],
+    "bridge": "Phasor"
+  },
+  "openai": {
+    "name": "OpenAI Math",
+    "repo": "openai/math",
+    "rev": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+    "root": "lean",
+    "lean": "leanprover/lean4:v4.34.1",
+    "mathlib": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "physlib": null,
+    "licence": "Apache-2.0",
+    "reviewed": {
+      "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "lean/LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+    },
+    "modules": [
+      "OAI.Analysis.VlasovMaxwell.Model",
+      "OAI.Analysis.VlasovMaxwell.Retarded.ConeMotion",
+      "OAI.Analysis.VlasovMaxwell.Flow.ExtendedLorentz"
+    ],
+    "bridge": "Energy"
+  }
+}

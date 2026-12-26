@@ -1,4 +1,9 @@
 name	kind	page	source	summary
+PhyslibElectromagnetism.coulombPotential	def	docs/PhyslibElectromagnetism/Interop/Coulomb.md	PhyslibElectromagnetism/Interop/Coulomb.lean	Spatial representative of the scalar potential of a stationary charge at a.
+PhyslibElectromagnetism.coulombPotential_repr	theorem	docs/PhyslibElectromagnetism/Interop/Coulomb.md	PhyslibElectromagnetism/Interop/Coulomb.lean	In Physlib coordinates the kernel has precisely the normalisation used by `threeDimPointParticle_scalarPotential`.
+PhyslibElectromagnetism.coulombPotential_isDistBounded	theorem	docs/PhyslibElectromagnetism/Interop/Coulomb.md	PhyslibElectromagnetism/Interop/Coulomb.lean	The pulled-back kernel defines a tempered distribution, including at the pole.
+PhyslibElectromagnetism.pointParticle_scalarPotential_eq_coulombPotential	theorem	docs/PhyslibElectromagnetism/Interop/Coulomb.md	PhyslibElectromagnetism/Interop/Coulomb.lean	Physlib's scalar potential of a stationary point charge is the constant-in-time distribution induced by the translated and scaled TauCeti kernel.
+PhyslibElectromagnetism.integral_laplacian_mul_coulombPotential	theorem	docs/PhyslibElectromagnetism/Interop/Coulomb.md	PhyslibElectromagnetism/Interop/Coulomb.lean	Weak Poisson equation in orthonormal coordinates.
 PhyslibElectromagnetism.vacuumImpedance	def	docs/PhyslibElectromagnetism/Vacuum/Impedance.md	PhyslibElectromagnetism/Vacuum/Impedance.lean	The vacuum impedance Z₀ = μ₀ c, in ohms when the inputs are in SI units.
 PhyslibElectromagnetism.vacuumImpedance_pos	theorem	docs/PhyslibElectromagnetism/Vacuum/Impedance.md	PhyslibElectromagnetism/Vacuum/Impedance.lean	Positive material constants in `FreeSpace` give a positive impedance.
 PhyslibElectromagnetism.vacuumImpedance_sq	theorem	docs/PhyslibElectromagnetism/Vacuum/Impedance.md	PhyslibElectromagnetism/Vacuum/Impedance.lean	The square of the vacuum impedance is μ₀ / ε₀.
