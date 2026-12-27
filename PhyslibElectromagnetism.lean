@@ -3,3 +3,10 @@ Copyright (c) 2026 Tony Yan. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import PhyslibElectromagnetism.Vacuum.Impedance
+import PhyslibElectromagnetism.Discrete.Gauss
+import PhyslibElectromagnetism.Fields.Poynting
+import PhyslibElectromagnetism.Motion.Lorentz
+import PhyslibElectromagnetism.Optics.Fresnel
+import PhyslibElectromagnetism.Radiation.Dipole
+import PhyslibElectromagnetism.Resonance.Bloch
+import PhyslibElectromagnetism.Transmission.Reflection
