@@ -14,6 +14,7 @@ hypothesis, and prose is copied from the docstrings. Nothing in `docs/` is writt
 script and fails if the result differs from what is committed. Line numbers are left out on purpose, so
 that a change to a proof alone does not change `docs/`.
 
+With `--check` it compares the Markdown and TSV files without writing to the working tree.
 With `--site FILE` it writes no text, but the data that `scripts/docs_site.py` needs for the links of the
 website, which is made from the same compiled library.
 
@@ -258,10 +259,13 @@ def siteData (lib : Name) (mods : Array (Name × Nat)) (pages : Array Page) : Me
   return Json.mkObj [("library", toJson lib.toString), ("lean", toJson Lean.versionString),
     ("modules", .arr ps), ("declarations", .arr decls), ("external", .arr ext)]
 
-partial def removeStale (keep : Std.HashSet String) (dir : FilePath) : IO Unit := do
+partial def removeStale (keep : Std.HashSet FilePath) (dir : FilePath) (check : Bool) : IO Unit := do
   for e in ← dir.readDir do
-    if ← e.path.isDir then removeStale keep e.path
-    else if (e.path.extension == some "md") && !keep.contains e.path.toString then IO.FS.removeFile e.path
+    if (← e.path.symlinkMetadata).type == .dir then
+      removeStale keep e.path check
+    else if e.path.extension == some "md" && !keep.contains e.path then
+      if check then throw <| IO.userError s!"stale generated file {e.path}"
+      IO.FS.removeFile e.path
 
 unsafe def main (args : List String) : IO UInt32 := do
   let lib ← libraryName
@@ -279,17 +283,24 @@ unsafe def main (args : List String) : IO UInt32 := do
   if pages.isEmpty then throw <| IO.userError s!"no declarations found in {lib}"
   match args with
   | ["--site", out] => IO.FS.writeFile out (← run (siteData lib mods pages)).compress
-  | [] =>
+  | [] | ["--check"] =>
+    let check := args == ["--check"]
     let dir : FilePath := "docs"
-    let mut keep : Std.HashSet String := {}
+    let mut keep : Std.HashSet FilePath := {}
     let files := #[("README.md", indexOf lib pages), ("declarations.tsv", tsv pages)] ++
       pages.map fun p => (slashes p.module ++ ".md", p.text)
     for (f, text) in files do
       let path := dir / f
-      if let some d := path.parent then IO.FS.createDirAll d
-      IO.FS.writeFile path text
-      keep := keep.insert path.toString
-    removeStale keep dir
-    IO.println s!"wrote {count pages.size "page"}, {count (pages.flatMap (·.entries)).size "declaration"}"
-  | _ => throw <| IO.userError "usage: lake env lean --run scripts/AgentDocs.lean [--site FILE]"
+      if check then
+        unless ← path.pathExists do throw <| IO.userError s!"missing generated file {path}"
+        unless (← IO.FS.readBinFile path) == text.toUTF8 do
+          throw <| IO.userError s!"outdated generated file {path}"
+      else
+        if let some d := path.parent then IO.FS.createDirAll d
+        IO.FS.writeFile path text
+      keep := keep.insert path
+    removeStale keep dir check
+    let action := if check then "checked" else "wrote"
+    IO.println s!"{action} {count pages.size "page"}, {count (pages.flatMap (·.entries)).size "declaration"}"
+  | _ => throw <| IO.userError "usage: lake env lean --run scripts/AgentDocs.lean [--check | --site FILE]"
   return 0

@@ -1,6 +1,7 @@
 # physlib_Electromagnetism
 
-Classical electromagnetism in Lean 4, built on the same
+Classical electromagnetism in Lean 4. The library covers Maxwell fields, waves,
+material response and radiation. It uses the same
 [Physlib revision](https://github.com/TonyXTYan/physlib/tree/9e41c325e7102c87ca15c8f293f622672c34a3e3)
 as the other `physlib_*` libraries.
 
@@ -12,7 +13,8 @@ as the other `physlib_*` libraries.
 | Follow a calculation from geometry to a detector | [Three-dimensional fields](#three-dimensional-fields) · [periodic waves](#metamaterials-and-periodic-waves) · [complex amplitudes](#complex-waves) |
 | Find a material or propagation law | [Field models](#six-field-and-material-models) · [nonlinear optics and magnetism](#nonlinear-optics-dielectrics-and-magnetism) |
 | Check conservation, units or signs | [Local laws](#what-this-library-proves) · [box flux](#flux-through-a-box) · [vacuum impedance](#vacuum-impedance) |
-| Reproduce an audit or import a module | [Build and use](#build-and-use) · [axiom checker](scripts/CheckAxioms.lean) |
+| Import a single module | [Build and use](#build-and-use) |
+| Add a file or check the reference | [Source and generated files](#source-and-generated-files) · [axiom checker](scripts/CheckAxioms.lean) |
 
 **[Read the survey](scout/README.md)** or search the [481 declarations in Physlib and PhyslibAlpha](scout/physlib.tsv).
 The [field guide](scout/physlib.md) explains the assumptions behind Maxwell's equations, gauge transformations,
@@ -54,10 +56,10 @@ update uses real fields and the radiation formula uses complex peak amplitudes.
 | What is the polarisation at infinity? | [NearFar](docs/PhyslibElectromagnetism/Volume/NearFar.md) assumes the equivalent-current formula in a homogeneous lossless exterior. A unit ray gives a transverse field and outward flux. A matched Huygens pair cancels backwards. |
 | How does a material change affect a trace? | [Adjoint](docs/PhyslibElectromagnetism/Volume/Adjoint.md) pairs any finite linearised trajectory with its reverse recurrence. Initial variations and terminal costates vanish. Sources and the time grid are fixed. A differentiable nonzero relative permittivity gives the local reciprocal derivative. |
 
-For example, take real reflection and transmission amplitudes $r=t=3/5$.
-A single incident wave returns only $18/25$ of its power, yet equal coherent
-inputs each acquire an amplitude factor $6/5$. This fails the even-channel
-bound in `Ports.passive_iff`. The choice $r=0$, $t=1$ satisfies both bounds.
+For example, take real reflection and transmission amplitudes r = t = 3/5.
+A single incident wave returns only 18/25 of its power, yet equal coherent
+inputs each acquire an amplitude factor of 6/5. This fails the even-channel
+bound in `Ports.passive_iff`. The choice r = 0, t = 1 satisfies both bounds.
 For the adjoint identity, a single free electric component, zero curls and a
 constant applied impulse divided by a positive permittivity give a scalar case.
 
@@ -204,17 +206,22 @@ Lean and Mathlib are both pinned to v4.36.0. From the repository root, run
 lake exe cache get
 lake build
 lake env lean scripts/CheckAxioms.lean
-lake env lean --run scripts/AgentDocs.lean
+lake env lean --run scripts/AgentDocs.lean --check
 ```
 
-In another Lake project with the same toolchain, add the following dependency and run
-`lake update PhyslibElectromagnetism`. For reproducible builds replace the branch with a commit.
+The last two commands audit imports and axioms, then compare the compiled
+reference with the tracked files. Both leave the working tree untouched.
+
+In another Lake project with the same toolchain, add the following dependency
+and run `lake update PhyslibElectromagnetism`. The example pins the revision
+containing the port theorem below. Use the commit you checked when working
+from a different revision.
 
 ```toml
 [[require]]
 name = "PhyslibElectromagnetism"
 git = "https://github.com/TonyXTYan/physlib_Electromagnetism"
-rev = "main"
+rev = "2a79b3c0ca24af8a6de03fc6211605b7d412b8c6"
 ```
 
 ```lean
@@ -233,9 +240,20 @@ import PhyslibElectromagnetism.Volume.Ports
 #print axioms PhyslibElectromagnetism.Ports.passive_iff
 ```
 
-Edit declarations and docstrings in [the Lean sources](PhyslibElectromagnetism/).
-The [reference generator](scripts/AgentDocs.lean) owns all of `docs/`.
-Keep the [upstream survey](scout/README.md) separate when refreshing the reference.
+### Source and generated files
+
+| Path | What belongs here |
+| --- | --- |
+| `PhyslibElectromagnetism/` | Declarations, proofs and their docstrings. Import every module directly in the [library root](PhyslibElectromagnetism.lean). |
+| [docs/](docs/README.md) | Generated statements and declaration index. The [generator](scripts/AgentDocs.lean) reads the compiled library. |
+| [scout/](scout/README.md) | Survey of upstream work at the shared pin. Its inventory is independent of the local reference. |
+| `scripts/` | Axiom audit, reference generator and [website tools](scripts/docs_site.py). |
+
+After editing statements, docstrings or imports, run `lake build` and
+`lake env lean --run scripts/AgentDocs.lean` without `--check`. Review
+`git status --short docs/` for new, modified and removed pages, then commit the
+generated changes with their Lean sources. The axiom audit includes private
+helpers, so its count can exceed the number of public entries in the index.
 
 The [build](.github/workflows/build.yml) checks the library, axioms and generated reference.
 The [website workflow](.github/workflows/docs-site.yml) builds the HTML documentation and
