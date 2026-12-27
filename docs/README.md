@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-61 theorems and 21 definitions (with structures and instances) in
-13 files.
+82 theorems and 32 definitions (with structures and instances) in
+19 files.
 
 **How to find something**
 
@@ -41,6 +41,15 @@ they are out of date.
 
 - [Gauss flux through six coordinate faces](PhyslibElectromagnetism/Fields/BoxFlux.md): `PhyslibElectromagnetism.Fields.BoxFlux`, 11 theorems, 3 definitions
 - [Local energy balance in a linear medium](PhyslibElectromagnetism/Fields/Poynting.md): `PhyslibElectromagnetism.Fields.Poynting`, 3 theorems, 1 definition
+
+`Models/`
+
+- [Continuum balances for one-dimensional dispersive propagation](PhyslibElectromagnetism/Models/FDTD.md): `PhyslibElectromagnetism.Models.FDTD`, 3 theorems, 1 definition
+- [Steady filament currents in vacuum](PhyslibElectromagnetism/Models/Magnetostatics.md): `PhyslibElectromagnetism.Models.Magnetostatics`, 3 theorems, 2 definitions
+- [Passive electric oscillators](PhyslibElectromagnetism/Models/Materials.md): `PhyslibElectromagnetism.Models.Materials`, 5 theorems, 2 definitions
+- [Bloch propagation and waveguide cutoff](PhyslibElectromagnetism/Models/Modes.md): `PhyslibElectromagnetism.Models.Modes`, 4 theorems, 0 definitions
+- [Lossless characteristic matrices](PhyslibElectromagnetism/Models/Multilayer.md): `PhyslibElectromagnetism.Models.Multilayer`, 3 theorems, 4 definitions
+- [Electromagnetic invariants under an arbitrary inertial boost](PhyslibElectromagnetism/Models/Relativity.md): `PhyslibElectromagnetism.Models.Relativity`, 3 theorems, 2 definitions
 
 `Motion/`
 

@@ -15,3 +15,9 @@ import PhyslibElectromagnetism.Waves.Spectrum
 import PhyslibElectromagnetism.Waves.Slab
 import PhyslibElectromagnetism.Waves.Metasurface
 import PhyslibElectromagnetism.Waves.Poling
+import PhyslibElectromagnetism.Models.FDTD
+import PhyslibElectromagnetism.Models.Magnetostatics
+import PhyslibElectromagnetism.Models.Materials
+import PhyslibElectromagnetism.Models.Modes
+import PhyslibElectromagnetism.Models.Multilayer
+import PhyslibElectromagnetism.Models.Relativity
