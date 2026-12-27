@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-115 theorems and 50 definitions (with structures and instances) in
-26 files.
+145 theorems and 59 definitions (with structures and instances) in
+33 files.
 
 **How to find something**
 
@@ -41,6 +41,16 @@ they are out of date.
 
 - [Gauss flux through six coordinate faces](PhyslibElectromagnetism/Fields/BoxFlux.md): `PhyslibElectromagnetism.Fields.BoxFlux`, 11 theorems, 3 definitions
 - [Local energy balance in a linear medium](PhyslibElectromagnetism/Fields/Poynting.md): `PhyslibElectromagnetism.Fields.Poynting`, 3 theorems, 1 definition
+
+`Metamaterials/`
+
+- [Spherical mixtures, passive rings and slab retrieval](PhyslibElectromagnetism/Metamaterials/Effective.md): `PhyslibElectromagnetism.Metamaterials.Effective`, 4 theorems, 0 definitions
+- [Normal power in a Fourier expansion of a lossless grating](PhyslibElectromagnetism/Metamaterials/Grating.md): `PhyslibElectromagnetism.Metamaterials.Grating`, 3 theorems, 0 definitions
+- [Frequency conversion in matched resonator chains](PhyslibElectromagnetism/Metamaterials/Modulation.md): `PhyslibElectromagnetism.Metamaterials.Modulation`, 4 theorems, 0 definitions
+- [Time reversal and energy in a dielectric Bloch expansion](PhyslibElectromagnetism/Metamaterials/Photonic.md): `PhyslibElectromagnetism.Metamaterials.Photonic`, 3 theorems, 4 definitions
+- [Work and passive bounds for tangential sheet transitions](PhyslibElectromagnetism/Metamaterials/Sheets.md): `PhyslibElectromagnetism.Metamaterials.Sheets`, 3 theorems, 3 definitions
+- [Extraordinary refraction and zero-index transmission](PhyslibElectromagnetism/Metamaterials/Tensors.md): `PhyslibElectromagnetism.Metamaterials.Tensors`, 5 theorems, 1 definition
+- [Local material, flux and phase laws for transformation optics](PhyslibElectromagnetism/Metamaterials/Transformation.md): `PhyslibElectromagnetism.Metamaterials.Transformation`, 8 theorems, 1 definition
 
 `Models/`
 
