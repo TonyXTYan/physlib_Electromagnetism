@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-50 theorems and 18 definitions (with structures and instances) in
-12 files.
+61 theorems and 21 definitions (with structures and instances) in
+13 files.
 
 **How to find something**
 
@@ -39,6 +39,7 @@ they are out of date.
 
 `Fields/`
 
+- [Gauss flux through six coordinate faces](PhyslibElectromagnetism/Fields/BoxFlux.md): `PhyslibElectromagnetism.Fields.BoxFlux`, 11 theorems, 3 definitions
 - [Local energy balance in a linear medium](PhyslibElectromagnetism/Fields/Poynting.md): `PhyslibElectromagnetism.Fields.Poynting`, 3 theorems, 1 definition
 
 `Motion/`

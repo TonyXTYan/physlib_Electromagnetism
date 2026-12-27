@@ -29,6 +29,29 @@ local curl equations. The energy balance is pointwise. It makes no assertion abo
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
 
+### Flux through a box
+
+[BoxFlux](docs/PhyslibElectromagnetism/Fields/BoxFlux.md) uses Physlib's
+`Space 3` and the divergence theorem from `PhyslibAlpha`. At one time in a
+right-handed inertial frame, take an ordered Cartesian box with coordinates
+in metres. Each pair contributes the integral on the upper face minus the
+one on the lower face, both evaluated in the positive coordinate direction.
+
+- For a C¹ electric field satisfying div E = ρ/ε₀ throughout the box, net
+  outward flux in V m equals the enclosed charge in coulombs divided by the
+  positive vacuum permittivity in F/m. The Maxwell specialisation derives
+  this from a smooth potential and four-current satisfying `IsExtrema`.
+- For a C² potential the net magnetic flux in webers is zero. There is
+  no hypothesis on the current.
+- For F(x) = v + k x each pair contributes k times the box volume. A
+  constant field cancels. Taking F as E in V/m with k in V/m² supplies
+  the explicit constant density 3kε₀ in C/m³. This example realises the
+  divergence equation without assuming an entire Maxwell solution.
+
+The ordered-box identity permits coincident opposite faces. Discontinuous
+interfaces and distributional point charges require separate arguments.
+See the [original survey](scout/README.md) for the existing upstream results.
+
 ### Complex waves
 
 | Topic | Result and assumptions |

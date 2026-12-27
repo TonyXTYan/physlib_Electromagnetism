@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import PhyslibElectromagnetism.Vacuum.Impedance
 import PhyslibElectromagnetism.Discrete.Gauss
+import PhyslibElectromagnetism.Fields.BoxFlux
 import PhyslibElectromagnetism.Fields.Poynting
 import PhyslibElectromagnetism.Motion.Lorentz
 import PhyslibElectromagnetism.Optics.Fresnel
