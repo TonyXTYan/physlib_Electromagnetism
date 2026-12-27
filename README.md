@@ -241,15 +241,15 @@ The last two commands audit imports and axioms, then compare the compiled
 reference with the tracked files. Both leave the working tree untouched.
 
 In another Lake project with the same toolchain, add the following dependency
-and run `lake update PhyslibElectromagnetism`. The example pins the revision
-containing the port theorem below. Use the commit you checked when working
-from a different revision.
+and run `lake update PhyslibElectromagnetism`. This revision contains both
+the Coulomb bridge and the scattering theorem below. Use the commit you
+checked when working from a different revision.
 
 ```toml
 [[require]]
 name = "PhyslibElectromagnetism"
 git = "https://github.com/TonyXTYan/physlib_Electromagnetism"
-rev = "2a79b3c0ca24af8a6de03fc6211605b7d412b8c6"
+rev = "9c1a9d4940c6aeb9a8cbfc46aa7d07e1a2a0aa3a"
 ```
 
 ```lean
