@@ -10,3 +10,7 @@ import PhyslibElectromagnetism.Optics.Fresnel
 import PhyslibElectromagnetism.Radiation.Dipole
 import PhyslibElectromagnetism.Resonance.Bloch
 import PhyslibElectromagnetism.Transmission.Reflection
+import PhyslibElectromagnetism.Waves.Spectrum
+import PhyslibElectromagnetism.Waves.Slab
+import PhyslibElectromagnetism.Waves.Metasurface
+import PhyslibElectromagnetism.Waves.Poling
