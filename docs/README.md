@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-35 theorems and 14 definitions (with structures and instances) in
-8 files.
+50 theorems and 18 definitions (with structures and instances) in
+12 files.
 
 **How to find something**
 
@@ -64,3 +64,10 @@ they are out of date.
 `Vacuum/`
 
 - [Impedance of free space](PhyslibElectromagnetism/Vacuum/Impedance.md): `PhyslibElectromagnetism.Vacuum.Impedance`, 3 theorems, 1 definition
+
+`Waves/`
+
+- [Symmetry and flux at a planar reflector](PhyslibElectromagnetism/Waves/Metasurface.md): `PhyslibElectromagnetism.Waves.Metasurface`, 4 theorems, 1 definition
+- [Second-harmonic exchange and pump depletion](PhyslibElectromagnetism/Waves/Poling.md): `PhyslibElectromagnetism.Waves.Poling`, 4 theorems, 2 definitions
+- [A matched negative-index slab](PhyslibElectromagnetism/Waves/Slab.md): `PhyslibElectromagnetism.Waves.Slab`, 3 theorems, 0 definitions
+- [Finite spectra and wave propagation](PhyslibElectromagnetism/Waves/Spectrum.md): `PhyslibElectromagnetism.Waves.Spectrum`, 4 theorems, 1 definition

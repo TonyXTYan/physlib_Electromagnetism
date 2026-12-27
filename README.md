@@ -12,7 +12,7 @@ waves and singular sources. It distinguishes results at the pin from newer upstr
 
 The [generated reference](docs/README.md) lists the hypotheses and conclusions of each
 theorem. The examples below use right-handed Cartesian axes and SI units.
-For phasors take the real part with exp(+iωt).
+For phasors take the real part with exp(+iωt), except for the optical envelopes below.
 
 | Topic | Result and assumptions |
 | --- | --- |
@@ -28,6 +28,21 @@ For example, a uniform E(t) = E₀ + t v, constant H and J = −ε v realise the
 local curl equations. The energy balance is pointwise. It makes no assertion about
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
+
+### Complex waves
+
+| Topic | Result and assumptions |
+| --- | --- |
+| [Finite spectra](docs/PhyslibElectromagnetism/Waves/Spectrum.md) | For N > 0 equally spaced complex samples on a periodic interval, the unnormalised negative-exponent DFT scales the squared norm by N. A diagonal transfer with modulus ≤ 1 is contractive. Pure phase preserves the norm. With amplitudes in √W and time step in seconds, the weighted sum gives energy in joules. |
+| [Negative refraction](docs/PhyslibElectromagnetism/Waves/Slab.md) | In vacuum around an isotropic εᵣ = μᵣ = −1 layer at one frequency, the dispersion relations and positive normal power select opposite longitudinal wave numbers and matched TE/TM admittances for propagating modes. With source at z = 0, entrance at a and thickness d in metres, 0 < a < d gives ray crossings at 2a and 2d. Spectral reconstruction assumes opposite propagation exponents. |
+| [Metasurfaces](docs/PhyslibElectromagnetism/Waves/Metasurface.md) | A real scalar aperture at normal incidence gives equal powers at opposite transverse wave numbers in rad/m. Separate TE work identities use unit incident tangential E along +y towards the sheet from z > 0 and normalised H along +x in a lossless medium. Purely reactive admittance absorbs zero time-averaged power. |
+| [Second harmonic](docs/PhyslibElectromagnetism/Waves/Poling.md) | For forward carriers exp(i(kz − ωt)), differentiable collinear amplitudes normalised to intensity fractions and the lossless quadratic source equations give zero derivative of total power inside a domain. A real constant coupling in m⁻¹ with no mismatch or transport gives a sech pump and tanh harmonic from unit pump input. |
+
+For concrete cases take a unit spectral transfer, a normally incident mode with
+longitudinal components +1 and −1 in vacuum wave number units, a real binary
+mask, or the phase-matched solution starting at z = 0. The norm of a spatial
+spectrum alone does not measure normal power. In particular, the contraction
+hypothesis may fail for evanescent transmission.
 
 ### Vacuum impedance
 
