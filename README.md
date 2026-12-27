@@ -29,6 +29,32 @@ local curl equations. The energy balance is pointwise. It makes no assertion abo
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
 
+### Metamaterials and periodic waves
+
+Use right-handed axes, SI units and peak phasors with exp(+iωt).
+The material laws are hypotheses. The results concern their exact
+consequences, including finite spectral systems where indicated.
+
+| Model | What follows and when |
+| --- | --- |
+| [Effective media](docs/PhyslibElectromagnetism/Metamaterials/Effective.md) | For spherical quasistatic inclusions with nonzero denominators, the Maxwell–Garnett and Bruggeman closures reduce to explicit algebraic equations. The RLC ring has nonpositive imaginary permeability at positive frequency with nonnegative filling and damping away from poles. At k₀,d > 0, shifting a retrieved index by 2πm/(k₀d) leaves the propagation factor unchanged. |
+| [Uniaxial tensors](docs/PhyslibElectromagnetism/Metamaterials/Tensors.md) | Rotation in xz preserves the principal determinant. Elimination uses a nonzero normal coefficient. With εₓ > 0, ε_z < 0 and μ > 0, the lossless local TM model admits positive normal power for every real transverse wavenumber and opposite lateral power for nonzero transverse wavenumber. At normal incidence ε,q → 0 and μ → m give slab transmission 4/(4+(m k₀ d)²) in vacuum. |
+| [Sheet transitions](docs/PhyslibElectromagnetism/Metamaterials/Sheets.md) | Tangential jumps paired with mean fields account for missing power for coherent incidence from both sides. Positive real port admittances and a passive response give contraction. With a purely electric sheet and identical surroundings, one-sided absorption is at most one half. |
+| [Dielectric crystals](docs/PhyslibElectromagnetism/Metamaterials/Photonic.md) | For a real periodic cell with unit permeability, opposite Fourier coefficients are conjugate. Reversing the wavevector and conjugating the coefficients preserves the TE or TM eigenvalue on an inversion-closed basis. Positive material forms and a nonzero mode give nonnegative squared frequency. |
+| [Diffraction gratings](docs/PhyslibElectromagnetism/Metamaterials/Grating.md) | For differentiable Fourier fields in a source-free layer, Hermitian coupling matrices give zero derivative of period-averaged normal power. A single outgoing order with purely imaginary or zero admittance carries zero normal power. This conservation law also holds at finite truncation. |
+| [Transformation optics](docs/PhyslibElectromagnetism/Metamaterials/Transformation.md) | An orientation-preserving Jacobian from virtual to physical space transports constitutive tensors, phase, field energy and Poynting flux. A cylindrical cloak uses the nonsingular annulus. Uniform spherical compression by 0 < s < 1 increases positive flux density by 1/s² with unchanged integrated power. |
+| [Time modulation](docs/PhyslibElectromagnetism/Metamaterials/Modulation.md) | A finite Hermitian sideband drive gives a photon balance for the normalised resonator equations. Reversing a two-path bias changes interference by a signed cross term. A particular dimensionless Kerr equilibrium factors into three real branches. |
+
+For instance, equal positive host and inclusion permittivities satisfy
+both closures at their common value. A local tensor with principal
+values (2,2,−1) and μ = 1 supports the hyperbolic branch. A transparent
+sheet between identical ports has zero jumps. Vacuum gives identity
+material forms in the crystal and real diagonal coupling matrices in the
+grating. An identity map preserves the fields and a compression s = 1/2
+quadruples the core flux density. Zero modulation is a diagonal Hermitian
+drive. Photon balance allows power exchange with a modulation source
+when sidebands have different positive frequencies.
+
 ### Nonlinear optics, dielectrics and magnetism
 
 For forward optical carriers use exp(i(kz − ωt)), with length in metres

@@ -28,3 +28,10 @@ import PhyslibElectromagnetism.Nonlinear.NonlinearMaxwell
 import PhyslibElectromagnetism.Nonlinear.Resonator
 import PhyslibElectromagnetism.Nonlinear.ThreeWave
 import PhyslibElectromagnetism.Nonlinear.PhotonBalance
+import PhyslibElectromagnetism.Metamaterials.Effective
+import PhyslibElectromagnetism.Metamaterials.Tensors
+import PhyslibElectromagnetism.Metamaterials.Sheets
+import PhyslibElectromagnetism.Metamaterials.Photonic
+import PhyslibElectromagnetism.Metamaterials.Grating
+import PhyslibElectromagnetism.Metamaterials.Transformation
+import PhyslibElectromagnetism.Metamaterials.Modulation
