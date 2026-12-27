@@ -61,8 +61,11 @@ the positive x direction, the following equalities connect the models.
 ### Reproduce the combined build
 
 Use trusted checkouts of the five siblings beside this repository, with their GitHub
-directory names. The table links the exact revisions used by the catalogue. Keep this
-Electromagnetism checkout on the revision containing the combined project.
+directory names. The table records the revisions used together for the catalogue.
+Keep this Electromagnetism checkout on a revision containing the combined project.
+The [source index](combined/sources.json) pins [62eb6c7](https://github.com/TonyXTYan/physlib_Electromagnetism/tree/62eb6c7d49e9b9c96a8b9c03a37990623e283c91)
+for the two Electromagnetism bridge files. The audit compares their contents with
+that snapshot. The combined project itself was added later.
 
 | Sibling | Reusable modules | Model inputs |
 | --- | --- | --- |

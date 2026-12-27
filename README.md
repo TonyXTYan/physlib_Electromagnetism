@@ -1,8 +1,21 @@
 # physlib_Electromagnetism
 
-Classical electromagnetism in Lean 4, built on the same
+Classical electromagnetism in Lean 4. The library covers Maxwell fields, waves,
+material response and radiation. It uses the same
 [Physlib revision](https://github.com/TonyXTYan/physlib/tree/9e41c325e7102c87ca15c8f293f622672c34a3e3)
 as the other `physlib_*` libraries.
+
+## Find a result
+
+| I want to… | Start here |
+| --- | --- |
+| Check the exact statement of a theorem | [Module index](docs/README.md) · [searchable declaration list](docs/declarations.tsv) · [root imports](PhyslibElectromagnetism.lean) |
+| Follow a calculation from geometry to a detector | [Three-dimensional fields](#three-dimensional-fields) · [periodic waves](#metamaterials-and-periodic-waves) · [complex amplitudes](#complex-waves) |
+| Find a material or propagation law | [Field models](#six-field-and-material-models) · [nonlinear optics and magnetism](#nonlinear-optics-dielectrics-and-magnetism) |
+| Check conservation, units or signs | [Local laws](#what-this-library-proves) · [box flux](#flux-through-a-box) · [vacuum impedance](#vacuum-impedance) |
+| Connect a point charge or current to an external proof | [Electrostatics](#electrostatics) · [charge conservation](#charge-conservation) · [proof catalogue](interop/README.md) |
+| Import a single module | [Build and use](#build-and-use) |
+| Add a file or check the reference | [Source and generated files](#source-and-generated-files) · [axiom checker](scripts/CheckAxioms.lean) |
 
 **[Read the survey](scout/README.md)** or search the [481 declarations in Physlib and PhyslibAlpha](scout/physlib.tsv).
 The [field guide](scout/physlib.md) explains the assumptions behind Maxwell's equations, gauge transformations,
@@ -16,6 +29,129 @@ beam, phasor, scattering, boost and oscillator results. The
 links the six pull requests.
 
 ## What this library proves
+
+The [generated reference](docs/README.md) lists the hypotheses and conclusions of each
+theorem. The examples below use right-handed Cartesian axes and SI units.
+For phasors take the real part with exp(+iωt), except for the optical envelopes below.
+
+| Topic | Result and assumptions |
+| --- | --- |
+| [Reflection](docs/PhyslibElectromagnetism/Transmission/Reflection.md) | For finite passive Z and positive real line impedance z in ohms, the accepted fraction is 4z Re Z / \|Z + z\|². Positive resistance gives finite VSWR. A pure reactance reflects all power. |
+| [Poynting balance](docs/PhyslibElectromagnetism/Fields/Poynting.md) | For real fields with differentiable spatial slices, time derivatives at the event, the two curl equations and constant scalar ε and μ, ∂ₜu + div(E × H) = −E · J. With J = σE and σ ≥ 0 this sum is nonpositive. Point sources and jumps are excluded. |
+| [Dipole](docs/PhyslibElectromagnetism/Radiation/Dipole.md) | Given the far-field transverse projection for a unit electric dipole and a unit ray in homogeneous lossless space, the normalised power is sin²θ. Integration over solid angle gives a mean of 2/3 and peak directivity of 3/2. |
+| [Discrete charge](docs/PhyslibElectromagnetism/Discrete/Gauss.md) | Three commuting additive differences give div curl = 0. Under the integrated Ampère update the Gauss residual is preserved exactly when the discrete continuity equation holds. Periodic Cartesian differences satisfy the condition. Check boundary stencils separately. |
+| [Fresnel scattering](docs/PhyslibElectromagnetism/Optics/Fresnel.md) | For phase-matched propagating modes with positive real admittances and no sheet sources, tangential E and H continuity determines both outgoing amplitudes and conserves normal power. A 3/2 admittance ratio gives reflected tangential E of −1/5 for unit incidence. |
+| [Lorentz motion](docs/PhyslibElectromagnetism/Motion/Lorentz.md) | For positive mass in uniform prescribed E along y and nonzero B along z, the nonrelativistic velocity combines x drift E/B with signed gyration. Nonzero qB/m gives a circular transverse orbit in the drifting frame. |
+| [Bloch evolution](docs/PhyslibElectromagnetism/Resonance/Bloch.md) | A freely precessing packet with constant detuning and unit equilibrium along +z solves the rotating-frame equations. Nonnegative rates give contraction for forward times. An ideal x half-turn refocuses the transverse phase after equal delays, retaining T₂ decay. |
+
+For example, a uniform E(t) = E₀ + t v, constant H and J = −ε v realise the
+local curl equations. The energy balance is pointwise. It makes no assertion about
+an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
+test suite checks particular discretisations and floating-point implementations.
+
+### Three-dimensional fields
+
+Read the following in calculation order. Each link opens the exact declarations,
+including the hypotheses. Take E and impedance-scaled H in V/m. The staggered
+update uses real fields and the radiation formula uses complex peak amplitudes.
+
+| Question | Result and scope |
+| --- | --- |
+| How do samples represent a physical cell? | [Geometry](docs/PhyslibElectromagnetism/Volume/Geometry.md) gives exact midpoint voltage for an affine component and flux for a bilinear normal field. The dielectric energy average assumes a common tangential field. |
+| What is the geometric reference for a resonator? | [UnitCells](docs/PhyslibElectromagnetism/Volume/UnitCells.md) gives the moment of a prescribed thin arc current with a straight return across the gap, the fraction occupied by a cylindrical wire and the volume partition of two perforated films. |
+| What controls the field energy? | [Yee](docs/PhyslibElectromagnetism/Volume/Yee.md) requires paired adjoint couplings on real inner-product spaces. Signed work determines the change in staggered energy. A coupling bound strictly below two gives positivity. A three-dimensional Fourier symbol bound and a Bloch rotation identity are separate results. |
+| Is a measured scattering pair passive? | [Ports](docs/PhyslibElectromagnetism/Volume/Ports.md) separates flux for a real admittance and preserves power under lossless reference shifts. For power-normalised symmetric reciprocal ports, test both coherent combinations with `Ports.passive_iff`. |
+| What is the polarisation at infinity? | [NearFar](docs/PhyslibElectromagnetism/Volume/NearFar.md) assumes the equivalent-current formula in a homogeneous lossless exterior. A unit ray gives a transverse field and outward flux. A matched Huygens pair cancels backwards. |
+| How does a material change affect a trace? | [Adjoint](docs/PhyslibElectromagnetism/Volume/Adjoint.md) pairs any finite linearised trajectory with its reverse recurrence. Initial variations and terminal costates vanish. Sources and the time grid are fixed. A differentiable nonzero relative permittivity gives the local reciprocal derivative. |
+
+For example, take real reflection and transmission amplitudes r = t = 3/5.
+A single incident wave returns only 18/25 of its power, yet equal coherent
+inputs each acquire an amplitude factor of 6/5. This fails the even-channel
+bound in `Ports.passive_iff`. The choice r = 0, t = 1 satisfies both bounds.
+For the adjoint identity, a single free electric component, zero curls and a
+constant applied impulse divided by a positive permittivity give a scalar case.
+
+These statements leave the derivation of an effective index from a particular
+structure, time-window error, mesh convergence and floating-point roundoff
+to separate analysis. In particular, the solver must justify its own boundary
+stencil before applying the discrete work theorem.
+
+### Metamaterials and periodic waves
+
+Use right-handed axes, SI units and peak phasors with exp(+iωt).
+The material laws are hypotheses. The results concern their exact
+consequences, including finite spectral systems where indicated.
+
+| Model | What follows and when |
+| --- | --- |
+| [Effective media](docs/PhyslibElectromagnetism/Metamaterials/Effective.md) | For spherical quasistatic inclusions with nonzero denominators, the Maxwell–Garnett and Bruggeman closures reduce to explicit algebraic equations. The RLC ring has nonpositive imaginary permeability at positive frequency with nonnegative filling and damping away from poles. At k₀,d > 0, shifting a retrieved index by 2πm/(k₀d) leaves the propagation factor unchanged. |
+| [Uniaxial tensors](docs/PhyslibElectromagnetism/Metamaterials/Tensors.md) | Rotation in xz preserves the principal determinant. Elimination uses a nonzero normal coefficient. With εₓ > 0, ε_z < 0 and μ > 0, the lossless local TM model admits positive normal power for every real transverse wavenumber and opposite lateral power for nonzero transverse wavenumber. At normal incidence ε,q → 0 and μ → m give slab transmission 4/(4+(m k₀ d)²) in vacuum. |
+| [Sheet transitions](docs/PhyslibElectromagnetism/Metamaterials/Sheets.md) | Tangential jumps paired with mean fields account for missing power for coherent incidence from both sides. Positive real port admittances and a passive response give contraction. With a purely electric sheet and identical surroundings, one-sided absorption is at most one half. |
+| [Dielectric crystals](docs/PhyslibElectromagnetism/Metamaterials/Photonic.md) | For a real periodic cell with unit permeability, opposite Fourier coefficients are conjugate. Reversing the wavevector and conjugating the coefficients preserves the TE or TM eigenvalue on an inversion-closed basis. Positive material forms and a nonzero mode give nonnegative squared frequency. |
+| [Diffraction gratings](docs/PhyslibElectromagnetism/Metamaterials/Grating.md) | For differentiable Fourier fields in a source-free layer, Hermitian coupling matrices give zero derivative of period-averaged normal power. A single outgoing order with purely imaginary or zero admittance carries zero normal power. This conservation law also holds at finite truncation. |
+| [Transformation optics](docs/PhyslibElectromagnetism/Metamaterials/Transformation.md) | An orientation-preserving Jacobian from virtual to physical space transports constitutive tensors, phase, field energy and Poynting flux. A cylindrical cloak uses the nonsingular annulus. Uniform spherical compression by 0 < s < 1 increases positive flux density by 1/s² with unchanged integrated power. |
+| [Time modulation](docs/PhyslibElectromagnetism/Metamaterials/Modulation.md) | A finite Hermitian sideband drive gives a photon balance for the normalised resonator equations. Reversing a two-path bias changes interference by a signed cross term. A particular dimensionless Kerr equilibrium factors into three real branches. |
+
+For instance, equal positive host and inclusion permittivities satisfy
+both closures at their common value. A local tensor with principal
+values (2,2,−1) and μ = 1 supports the hyperbolic branch. A transparent
+sheet between identical ports has zero jumps. Vacuum gives identity
+material forms in the crystal and real diagonal coupling matrices in the
+grating. An identity map preserves the fields and a compression s = 1/2
+quadruples the core flux density. Zero modulation is a diagonal Hermitian
+drive. Photon balance allows power exchange with a modulation source
+when sidebands have different positive frequencies.
+
+### Nonlinear optics, dielectrics and magnetism
+
+For forward optical carriers use exp(i(kz − ωt)), with length in metres
+and power-normalised envelopes in √W unless explicitly scaled. The
+crystal exchange equations hold inside each smooth, lossless domain.
+The frequencies are positive. Phase mismatch and reversal of a domain
+can enter through a complex coupling. These results take the material
+coefficients and evolution equations as inputs.
+
+| Model | Results and hypotheses |
+| --- | --- |
+| [Three-wave mixing](docs/PhyslibElectromagnetism/Nonlinear/ThreeWave.md) | For two lower modes with frequency fractions w and 1−w of the sum mode, the depleted equations give both Manley–Rowe balances and constant total power. At perfect matching with an undepleted pump the gain is cosh²(gz). With signal power feedback 0 < R < 1 and no returning idler, growth requires and is implied by \|gz\| > arsinh √((1−R)/R). |
+| [Optical Kerr effect](docs/PhyslibElectromagnetism/Nonlinear/Kerr.md) | For real phase rates the exact self- and cross-phase flow preserves amplitude. Four differentiable modes with equal incoming and outgoing frequency sums exchange power at a common photon rate. When two pump photons feed a pair, the pump contribution has multiplicity two. |
+| [Nonlinear Schrödinger equation](docs/PhyslibElectromagnetism/Nonlinear/NLSE.md) | For normalised anomalous dispersion and focusing Kerr response on the real line, the sech pulse with phase z/2 satisfies both real evolution equations and preserves its intensity profile. |
+| [Broadband photon balance](docs/PhyslibElectromagnetism/Nonlinear/PhotonBalance.md) | For N > 0 periodic samples, real diagonal dispersion and a real instantaneous or delayed phase response, the spectral action Σ \|Âₖ\|²/wₖ has zero derivative under the lossless finite spectral equations. Each wₖ must be nonzero. With wₖ = 1 + Ωₖ/ω₀ > 0 this measures photon flux up to a common scale. |
+| [Kerr resonator](docs/PhyslibElectromagnetism/Nonlinear/Resonator.md) | With dimensionless detuning δ, unit decay, unit Kerr coefficient and real drive F, a homogeneous steady state exists at intensity I iff F² = I(1+(δ−I)²). The linearised mode with d = δ + Dm²/2 grows iff I²−(2I−d)² > 1. At m = 0 this is the negative-slope branch. |
+| [Nonlinear Maxwell response](docs/PhyslibElectromagnetism/Nonlinear/NonlinearMaxwell.md) | In a stationary transverse medium let D/ε₀ = εE + χE³/(1+βE²), ε > 0 and χ, β ≥ 0. The inverse exists uniquely and the scaled displacement residual divided by ε bounds the field error. Energy follows from ∫ E dD. The local curl equations for Eₓ, Hᵧ, impressed Jₓ and constant μ give the Poynting balance along +z. |
+| [Magnetic hysteresis](docs/PhyslibElectromagnetism/Nonlinear/Hysteresis.md) | A quasistatic relay of weight w > 0 A/m switches at internal fields l < u in A/m along one axis. Nested excursions restore the previous state. Work splits into stored energy and nonnegative heat, with full-cycle work 2μ₀w(u−l) J/m³. The smooth reversible tanh branch has a separate storage law. |
+
+For example, frequency triples (2,3,5) and quartets (2,5,3,4) in THz
+satisfy the respective sum rules. A zero field with zero current solves
+the source-free dielectric equations. A periodic monochromatic wave
+with its only nonzero coefficient at the carrier has a real nonlinear
+phase rate and conserved spectral action. In a ring with δ = 2, F = √2
+and D = 1, I = 2 is stable to uniform perturbations but m = 2 grows.
+For a symmetric relay with thresholds ±1 A/m, a field cycling between
+±2 A/m traverses both switches.
+
+The identities concern exact equations. The [EMKit](https://github.com/TonyXTYan/EMKit)
+implementation checks finite steps, spatial and spectral resolution,
+material fits and binary64 arithmetic separately.
+
+### Six field and material models
+
+These results use real arithmetic. EMKit checks the discrete schemes and numerical errors separately.
+
+| Model | Hypotheses and result |
+| --- | --- |
+| [Magnetostatics](docs/PhyslibElectromagnetism/Models/Magnetostatics.md) | At perpendicular distance h > 0 from an oriented straight current, integrate the signed Biot–Savart kernel along the segment, including μI/(4π). Two disjoint C¹ arcs on [0,1] give equal Neumann integrals when exchanged. Sum over segment pairs for closed filaments. Self-inductance requires a separate model. |
+| [Materials](docs/PhyslibElectromagnetism/Models/Materials.md) | For γ ≥ 0 the oscillator poles have nonpositive real Laplace part. With positive coupling κ, differentiable P and J = ∂ₜP satisfying the oscillator equation, the loss is γJ²/κ. The smooth impulse branch with damped frequency b > 0 starts at zero with unit slope and solves the homogeneous equation. |
+| [Time-domain fields](docs/PhyslibElectromagnetism/Models/FDTD.md) | For Eₓ, Hᵧ and a single oscillator with positive constant ε, μ, κ, the local Maxwell and oscillator derivatives give ∂ₜu + ∂z(EₓHᵧ) = −EₓI − γJ²/κ for impressed current density I. In a source-free nondispersive medium a differentiable profile at t − z/v travels along +z for v > 0 and ε μ v² = 1. |
+| [Multilayers](docs/PhyslibElectromagnetism/Models/Multilayer.md) | In the (E, −iH) state, H is the signed impedance-scaled tangential companion. A layer with real phase and nonzero real admittance has determinant one. Real unit-determinant stacks with continuous tangential fields preserve mean normal power in the absence of sheet sources. |
+| [Relativity](docs/PhyslibElectromagnetism/Models/Relativity.md) | For an observer moving at +cβ with ‖β‖ < 1, the passive boost preserves E·(cB) and E² − c²B² at one event. For uniform subluminal motion and positive simultaneous separation, the past light cone has exactly one positive travel length. |
+| [Modes](docs/PhyslibElectromagnetism/Models/Modes.md) | A real unit-determinant cell gives a trace recurrence. A real Bloch phase exists iff the half trace D lies in [−1,1]. Distinct positive admittances give a quarter-wave gap. In a guide, positive frequency and speed, the separated dispersion law and a real nonzero axial wavenumber imply propagation above cutoff. |
+
+For example, two unit circles in planes z = 0 and z = 1 m satisfy the separation
+hypothesis. A stationary charge gives a travel length equal to its distance.
+A uniform zero field and zero currents satisfy the coupled equations with any
+positive coupling. Taking γ = ω₀ > 0 gives an underdamped oscillator. Quarter-wave
+layers with normalised admittances 1 and 2 give D = −5/4.
 
 ### Electrostatics
 
@@ -35,9 +171,47 @@ ordered coordinate box equals the negative integral of the time derivative of ch
 density. The derivative stays inside the integral. In the example with density exp(t)
 and current (−x exp(t), 0, 0), the unit cube has outward current −exp(t).
 
+### Flux through a box
+
+[BoxFlux](docs/PhyslibElectromagnetism/Fields/BoxFlux.md) uses Physlib's
+`Space 3` and the divergence theorem from `PhyslibAlpha`. At one time in a
+right-handed inertial frame, take an ordered Cartesian box with coordinates
+in metres. Each pair contributes the integral on the upper face minus the
+one on the lower face, both evaluated in the positive coordinate direction.
+
+- For a C¹ electric field satisfying div E = ρ/ε₀ throughout the box, net
+  outward flux in V m equals the enclosed charge in coulombs divided by the
+  positive vacuum permittivity in F/m. The Maxwell specialisation derives
+  this from a smooth potential and four-current satisfying `IsExtrema`.
+- For a C² potential the net magnetic flux in webers is zero. There is
+  no hypothesis on the current.
+- For F(x) = v + k x each pair contributes k times the box volume. A
+  constant field cancels. Taking F as E in V/m with k in V/m² supplies
+  the explicit constant density 3kε₀ in C/m³. This example realises the
+  divergence equation without assuming an entire Maxwell solution.
+
+The ordered-box identity permits coincident opposite faces. Discontinuous
+interfaces and distributional point charges require separate arguments.
+See the [original survey](scout/README.md) for the existing upstream results.
+
+### Complex waves
+
+| Topic | Result and assumptions |
+| --- | --- |
+| [Finite spectra](docs/PhyslibElectromagnetism/Waves/Spectrum.md) | For N > 0 equally spaced complex samples on a periodic interval, the unnormalised negative-exponent DFT scales the squared norm by N. A diagonal transfer with modulus ≤ 1 is contractive. Pure phase preserves the norm. With amplitudes in √W and time step in seconds, the weighted sum gives energy in joules. |
+| [Negative refraction](docs/PhyslibElectromagnetism/Waves/Slab.md) | In vacuum around an isotropic εᵣ = μᵣ = −1 layer at one frequency, the dispersion relations and positive normal power select opposite longitudinal wave numbers and matched TE/TM admittances for propagating modes. With source at z = 0, entrance at a and thickness d in metres, 0 < a < d gives ray crossings at 2a and 2d. Spectral reconstruction assumes opposite propagation exponents. |
+| [Metasurfaces](docs/PhyslibElectromagnetism/Waves/Metasurface.md) | A real scalar aperture at normal incidence gives equal powers at opposite transverse wave numbers in rad/m. Separate TE work identities use unit incident tangential E along +y towards the sheet from z > 0 and normalised H along +x in a lossless medium. Purely reactive admittance absorbs zero time-averaged power. |
+| [Second harmonic](docs/PhyslibElectromagnetism/Waves/Poling.md) | For forward carriers exp(i(kz − ωt)), differentiable collinear amplitudes normalised to intensity fractions and the lossless quadratic source equations give zero derivative of total power inside a domain. A real constant coupling in m⁻¹ with no mismatch or transport gives a sech pump and tanh harmonic from unit pump input. |
+
+For concrete cases take a unit spectral transfer, a normally incident mode with
+longitudinal components +1 and −1 in vacuum wave number units, a real binary
+mask, or the phase-matched solution starting at z = 0. The norm of a spatial
+spectrum alone does not measure normal power. In particular, the contraction
+hypothesis may fail for evanescent transmission.
+
 ### Vacuum impedance
 
-The first build checks a small example against Physlib's `Electromagnetism.FreeSpace`, which carries
+The vacuum module uses Physlib's `Electromagnetism.FreeSpace`, which carries
 positive ε₀ and μ₀ and defines c = 1/√(ε₀μ₀). With SI inputs the impedance is in ohms.
 
 | Result | Lean declaration in `Vacuum/Impedance` |
@@ -48,7 +222,6 @@ positive ε₀ and μ₀ and defines c = 1/√(ε₀μ₀). With SI inputs the i
 | Z₀ = 1/(ε₀ c) | `vacuumImpedance_eq_one_div` |
 
 These are scalar identities. Relating E and H in a travelling wave still requires a field argument.
-The [generated reference](docs/README.md) gives every local statement and its hypotheses.
 The axiom check permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Build and use
@@ -61,17 +234,22 @@ See the [licence and compatibility checks](interop/README.md). From the reposito
 lake exe cache get
 lake build
 lake env lean scripts/CheckAxioms.lean
-lake env lean --run scripts/AgentDocs.lean
+lake env lean --run scripts/AgentDocs.lean --check
 ```
 
-In another Lake project with the same toolchain, add the following dependency and run
-`lake update PhyslibElectromagnetism`. For reproducible builds replace the branch with a commit.
+The last two commands audit imports and axioms, then compare the compiled
+reference with the tracked files. Both leave the working tree untouched.
+
+In another Lake project with the same toolchain, add the following dependency
+and run `lake update PhyslibElectromagnetism`. The example pins the revision
+containing the port theorem below. Use the commit you checked when working
+from a different revision.
 
 ```toml
 [[require]]
 name = "PhyslibElectromagnetism"
 git = "https://github.com/TonyXTYan/physlib_Electromagnetism"
-rev = "main"
+rev = "2a79b3c0ca24af8a6de03fc6211605b7d412b8c6"
 ```
 
 ```lean
@@ -82,7 +260,34 @@ import PhyslibElectromagnetism
 #check @PhyslibElectromagnetism.integral_laplacian_mul_coulombPotential
 ```
 
-The [build](.github/workflows/build.yml) checks the library, axioms and generated reference.
+To inspect only the scattering result, save the following as a Lean file
+in the project and run `lake env lean` with its path.
+
+```lean
+import PhyslibElectromagnetism.Volume.Ports
+
+#check PhyslibElectromagnetism.Ports.passive_iff
+#print axioms PhyslibElectromagnetism.Ports.passive_iff
+```
+
+### Source and generated files
+
+| Path | What belongs here |
+| --- | --- |
+| `PhyslibElectromagnetism/` | Declarations, proofs and their docstrings. Import every module directly in the [library root](PhyslibElectromagnetism.lean). |
+| [docs/](docs/README.md) | Generated statements and declaration index. The [generator](scripts/AgentDocs.lean) reads the compiled library. |
+| [scout/](scout/README.md) | Survey of upstream work at the shared pin. Its inventory is independent of the local reference. |
+| [interop/](interop/README.md) | External proof catalogue, compatibility checks and optional combined project. |
+| `scripts/` | Axiom audit, reference generator and [website tools](scripts/docs_site.py). |
+
+After editing statements, docstrings or imports, run `lake build` and
+`lake env lean --run scripts/AgentDocs.lean` without `--check`. Review
+`git status --short docs/` for new, modified and removed pages, then commit the
+generated changes with their Lean sources. The axiom audit includes private
+helpers, so its count can exceed the number of public entries in the index.
+
+The [build](.github/workflows/build.yml) checks the library, axioms, external proof catalogue,
+TauCeti and MaxwellLean imports, and generated reference.
 The [website workflow](.github/workflows/docs-site.yml) builds the HTML documentation and
 deploys from `main` when GitHub Pages is enabled with GitHub Actions as its source.
 

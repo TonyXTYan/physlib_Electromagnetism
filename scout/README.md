@@ -2,8 +2,10 @@
 
 Surveyed 26 December 2026. **Start with Physlib's potentials and field equations.**
 The shared revision already covers smooth fields, distributional point charges, the infinite wire,
-plane waves and two forms of charge conservation. A useful first extension would be an integral
-Gauss law in Physlib's own coordinates, with explicit hypotheses at the boundary.
+plane waves and two forms of charge conservation. The first proposed extension,
+an integral Gauss law in Physlib's own coordinates, now has a
+[local proof](../docs/PhyslibElectromagnetism/Fields/BoxFlux.md) with explicit
+boundary hypotheses. The tables below retain the original survey priorities.
 
 | Question | Where to look |
 | --- | --- |
