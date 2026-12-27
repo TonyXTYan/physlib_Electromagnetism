@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-3 theorems and 1 definition (with structures and instances) in
-1 file.
+35 theorems and 14 definitions (with structures and instances) in
+8 files.
 
 **How to find something**
 
@@ -32,6 +32,34 @@ These files are generated: do not edit them. After a change to a statement or a 
 they are out of date.
 
 **Files**
+
+`Discrete/`
+
+- [Discrete Gauss constraint with sources](PhyslibElectromagnetism/Discrete/Gauss.md): `PhyslibElectromagnetism.Discrete.Gauss`, 2 theorems, 2 definitions
+
+`Fields/`
+
+- [Local energy balance in a linear medium](PhyslibElectromagnetism/Fields/Poynting.md): `PhyslibElectromagnetism.Fields.Poynting`, 3 theorems, 1 definition
+
+`Motion/`
+
+- [Lorentz motion in uniform crossed fields](PhyslibElectromagnetism/Motion/Lorentz.md): `PhyslibElectromagnetism.Motion.Lorentz`, 6 theorems, 2 definitions
+
+`Optics/`
+
+- [Two-sided Fresnel scattering in a fixed tangential basis](PhyslibElectromagnetism/Optics/Fresnel.md): `PhyslibElectromagnetism.Optics.Fresnel`, 5 theorems, 1 definition
+
+`Radiation/`
+
+- [Directivity of a short electric dipole](PhyslibElectromagnetism/Radiation/Dipole.md): `PhyslibElectromagnetism.Radiation.Dipole`, 5 theorems, 3 definitions
+
+`Resonance/`
+
+- [Free Bloch evolution and a spin echo](PhyslibElectromagnetism/Resonance/Bloch.md): `PhyslibElectromagnetism.Resonance.Bloch`, 5 theorems, 3 definitions
+
+`Transmission/`
+
+- [Power at a passive one-port](PhyslibElectromagnetism/Transmission/Reflection.md): `PhyslibElectromagnetism.Transmission.Reflection`, 6 theorems, 1 definition
 
 `Vacuum/`
 
