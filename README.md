@@ -29,6 +29,25 @@ local curl equations. The energy balance is pointwise. It makes no assertion abo
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
 
+### Six field and material models
+
+These results use real arithmetic. EMKit checks the discrete schemes and numerical errors separately.
+
+| Model | Hypotheses and result |
+| --- | --- |
+| [Magnetostatics](docs/PhyslibElectromagnetism/Models/Magnetostatics.md) | At perpendicular distance h > 0 from an oriented straight current, integrate the signed Biot–Savart kernel along the segment, including μI/(4π). Two disjoint C¹ arcs on [0,1] give equal Neumann integrals when exchanged. Sum over segment pairs for closed filaments. Self-inductance requires a separate model. |
+| [Materials](docs/PhyslibElectromagnetism/Models/Materials.md) | For γ ≥ 0 the oscillator poles have nonpositive real Laplace part. With positive coupling κ, differentiable P and J = ∂ₜP satisfying the oscillator equation, the loss is γJ²/κ. The smooth impulse branch with damped frequency b > 0 starts at zero with unit slope and solves the homogeneous equation. |
+| [Time-domain fields](docs/PhyslibElectromagnetism/Models/FDTD.md) | For Eₓ, Hᵧ and a single oscillator with positive constant ε, μ, κ, the local Maxwell and oscillator derivatives give ∂ₜu + ∂z(EₓHᵧ) = −EₓI − γJ²/κ for impressed current density I. In a source-free nondispersive medium a differentiable profile at t − z/v travels along +z for v > 0 and ε μ v² = 1. |
+| [Multilayers](docs/PhyslibElectromagnetism/Models/Multilayer.md) | In the (E, −iH) state, H is the signed impedance-scaled tangential companion. A layer with real phase and nonzero real admittance has determinant one. Real unit-determinant stacks with continuous tangential fields preserve mean normal power in the absence of sheet sources. |
+| [Relativity](docs/PhyslibElectromagnetism/Models/Relativity.md) | For an observer moving at +cβ with ‖β‖ < 1, the passive boost preserves E·(cB) and E² − c²B² at one event. For uniform subluminal motion and positive simultaneous separation, the past light cone has exactly one positive travel length. |
+| [Modes](docs/PhyslibElectromagnetism/Models/Modes.md) | A real unit-determinant cell gives a trace recurrence. A real Bloch phase exists iff the half trace D lies in [−1,1]. Distinct positive admittances give a quarter-wave gap. In a guide, positive frequency and speed, the separated dispersion law and a real nonzero axial wavenumber imply propagation above cutoff. |
+
+For example, two unit circles in planes z = 0 and z = 1 m satisfy the separation
+hypothesis. A stationary charge gives a travel length equal to its distance.
+A uniform zero field and zero currents satisfy the coupled equations with any
+positive coupling. Taking γ = ω₀ > 0 gives an underdamped oscillator. Quarter-wave
+layers with normalised admittances 1 and 2 give D = −5/4.
+
 ### Flux through a box
 
 [BoxFlux](docs/PhyslibElectromagnetism/Fields/BoxFlux.md) uses Physlib's
