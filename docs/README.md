@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-82 theorems and 32 definitions (with structures and instances) in
-19 files.
+115 theorems and 50 definitions (with structures and instances) in
+26 files.
 
 **How to find something**
 
@@ -54,6 +54,16 @@ they are out of date.
 `Motion/`
 
 - [Lorentz motion in uniform crossed fields](PhyslibElectromagnetism/Motion/Lorentz.md): `PhyslibElectromagnetism.Motion.Lorentz`, 6 theorems, 2 definitions
+
+`Nonlinear/`
+
+- [Quasistatic relay energetics](PhyslibElectromagnetism/Nonlinear/Hysteresis.md): `PhyslibElectromagnetism.Nonlinear.Hysteresis`, 7 theorems, 6 definitions
+- [Self-phase, cross-phase and four-wave exchange](PhyslibElectromagnetism/Nonlinear/Kerr.md): `PhyslibElectromagnetism.Nonlinear.Kerr`, 4 theorems, 1 definition
+- [A fundamental bright soliton](PhyslibElectromagnetism/Nonlinear/NLSE.md): `PhyslibElectromagnetism.Nonlinear.NLSE`, 3 theorems, 3 definitions
+- [Instantaneous scalar Kerr and saturating dielectric response](PhyslibElectromagnetism/Nonlinear/NonlinearMaxwell.md): `PhyslibElectromagnetism.Nonlinear.NonlinearMaxwell`, 9 theorems, 4 definitions
+- [Spectral photon balance with a delayed response](PhyslibElectromagnetism/Nonlinear/PhotonBalance.md): `PhyslibElectromagnetism.Nonlinear.PhotonBalance`, 2 theorems, 0 definitions
+- [Homogeneous solutions and sidebands in a driven Kerr ring](PhyslibElectromagnetism/Nonlinear/Resonator.md): `PhyslibElectromagnetism.Nonlinear.Resonator`, 3 theorems, 3 definitions
+- [Three-wave power exchange and singly resonant threshold](PhyslibElectromagnetism/Nonlinear/ThreeWave.md): `PhyslibElectromagnetism.Nonlinear.ThreeWave`, 5 theorems, 1 definition
 
 `Optics/`
 
