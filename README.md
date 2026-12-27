@@ -29,6 +29,38 @@ local curl equations. The energy balance is pointwise. It makes no assertion abo
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
 
+### Nonlinear optics, dielectrics and magnetism
+
+For forward optical carriers use exp(i(kz − ωt)), with length in metres
+and power-normalised envelopes in √W unless explicitly scaled. The
+crystal exchange equations hold inside each smooth, lossless domain.
+The frequencies are positive. Phase mismatch and reversal of a domain
+can enter through a complex coupling. These results take the material
+coefficients and evolution equations as inputs.
+
+| Model | Results and hypotheses |
+| --- | --- |
+| [Three-wave mixing](docs/PhyslibElectromagnetism/Nonlinear/ThreeWave.md) | For two lower modes with frequency fractions w and 1−w of the sum mode, the depleted equations give both Manley–Rowe balances and constant total power. At perfect matching with an undepleted pump the gain is cosh²(gz). With signal power feedback 0 < R < 1 and no returning idler, growth requires and is implied by \|gz\| > arsinh √((1−R)/R). |
+| [Optical Kerr effect](docs/PhyslibElectromagnetism/Nonlinear/Kerr.md) | For real phase rates the exact self- and cross-phase flow preserves amplitude. Four differentiable modes with equal incoming and outgoing frequency sums exchange power at a common photon rate. When two pump photons feed a pair, the pump contribution has multiplicity two. |
+| [Nonlinear Schrödinger equation](docs/PhyslibElectromagnetism/Nonlinear/NLSE.md) | For normalised anomalous dispersion and focusing Kerr response on the real line, the sech pulse with phase z/2 satisfies both real evolution equations and preserves its intensity profile. |
+| [Broadband photon balance](docs/PhyslibElectromagnetism/Nonlinear/PhotonBalance.md) | For N > 0 periodic samples, real diagonal dispersion and a real instantaneous or delayed phase response, the spectral action Σ \|Âₖ\|²/wₖ has zero derivative under the lossless finite spectral equations. Each wₖ must be nonzero. With wₖ = 1 + Ωₖ/ω₀ > 0 this measures photon flux up to a common scale. |
+| [Kerr resonator](docs/PhyslibElectromagnetism/Nonlinear/Resonator.md) | With dimensionless detuning δ, unit decay, unit Kerr coefficient and real drive F, a homogeneous steady state exists at intensity I iff F² = I(1+(δ−I)²). The linearised mode with d = δ + Dm²/2 grows iff I²−(2I−d)² > 1. At m = 0 this is the negative-slope branch. |
+| [Nonlinear Maxwell response](docs/PhyslibElectromagnetism/Nonlinear/NonlinearMaxwell.md) | In a stationary transverse medium let D/ε₀ = εE + χE³/(1+βE²), ε > 0 and χ, β ≥ 0. The inverse exists uniquely and the scaled displacement residual divided by ε bounds the field error. Energy follows from ∫ E dD. The local curl equations for Eₓ, Hᵧ, impressed Jₓ and constant μ give the Poynting balance along +z. |
+| [Magnetic hysteresis](docs/PhyslibElectromagnetism/Nonlinear/Hysteresis.md) | A quasistatic relay of weight w > 0 A/m switches at internal fields l < u in A/m along one axis. Nested excursions restore the previous state. Work splits into stored energy and nonnegative heat, with full-cycle work 2μ₀w(u−l) J/m³. The smooth reversible tanh branch has a separate storage law. |
+
+For example, frequency triples (2,3,5) and quartets (2,5,3,4) in THz
+satisfy the respective sum rules. A zero field with zero current solves
+the source-free dielectric equations. A periodic monochromatic wave
+with its only nonzero coefficient at the carrier has a real nonlinear
+phase rate and conserved spectral action. In a ring with δ = 2, F = √2
+and D = 1, I = 2 is stable to uniform perturbations but m = 2 grows.
+For a symmetric relay with thresholds ±1 A/m, a field cycling between
+±2 A/m traverses both switches.
+
+The identities concern exact equations. The [EMKit](https://github.com/TonyXTYan/EMKit)
+implementation checks finite steps, spatial and spectral resolution,
+material fits and binary64 arithmetic separately.
+
 ### Six field and material models
 
 These results use real arithmetic. EMKit checks the discrete schemes and numerical errors separately.

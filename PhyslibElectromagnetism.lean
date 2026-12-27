@@ -21,3 +21,10 @@ import PhyslibElectromagnetism.Models.Materials
 import PhyslibElectromagnetism.Models.Modes
 import PhyslibElectromagnetism.Models.Multilayer
 import PhyslibElectromagnetism.Models.Relativity
+import PhyslibElectromagnetism.Nonlinear.Hysteresis
+import PhyslibElectromagnetism.Nonlinear.Kerr
+import PhyslibElectromagnetism.Nonlinear.NLSE
+import PhyslibElectromagnetism.Nonlinear.NonlinearMaxwell
+import PhyslibElectromagnetism.Nonlinear.Resonator
+import PhyslibElectromagnetism.Nonlinear.ThreeWave
+import PhyslibElectromagnetism.Nonlinear.PhotonBalance
