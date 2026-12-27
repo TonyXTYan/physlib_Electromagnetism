@@ -13,12 +13,20 @@ as the other `physlib_*` libraries.
 | Follow a calculation from geometry to a detector | [Three-dimensional fields](#three-dimensional-fields) · [periodic waves](#metamaterials-and-periodic-waves) · [complex amplitudes](#complex-waves) |
 | Find a material or propagation law | [Field models](#six-field-and-material-models) · [nonlinear optics and magnetism](#nonlinear-optics-dielectrics-and-magnetism) |
 | Check conservation, units or signs | [Local laws](#what-this-library-proves) · [box flux](#flux-through-a-box) · [vacuum impedance](#vacuum-impedance) |
+| Connect a point charge or current to an external proof | [Electrostatics](#electrostatics) · [charge conservation](#charge-conservation) · [proof catalogue](interop/README.md) |
 | Import a single module | [Build and use](#build-and-use) |
 | Add a file or check the reference | [Source and generated files](#source-and-generated-files) · [axiom checker](scripts/CheckAxioms.lean) |
 
 **[Read the survey](scout/README.md)** or search the [481 declarations in Physlib and PhyslibAlpha](scout/physlib.tsv).
 The [field guide](scout/physlib.md) explains the assumptions behind Maxwell's equations, gauge transformations,
 waves and singular sources. It distinguishes results at the pin from newer upstream work.
+
+**[Search the theorem catalogue](interop/README.md)** for external proofs and their uses in
+the six physics libraries. Try `python3 -B interop/catalogue.py search Doppler`.
+A [separate Lake project](interop/README.md#use-all-six-libraries-together) combines the
+beam, phasor, scattering, boost and oscillator results. The
+[programme tracker](https://github.com/TonyXTYan/physlib_Electromagnetism/issues/2)
+links the six pull requests.
 
 ## What this library proves
 
@@ -145,6 +153,24 @@ A uniform zero field and zero currents satisfy the coupled equations with any
 positive coupling. Taking γ = ω₀ > 0 gives an underdamped oscillator. Quarter-wave
 layers with normalised admittances 1 and 2 give D = −5/4.
 
+### Electrostatics
+
+The [Coulomb bridge](docs/PhyslibElectromagnetism/Interop/Coulomb.md) uses
+`Space.basis.repr` to identify Physlib's stationary point-charge potential with
+TauCeti's translated Newtonian kernel scaled by q/ε₀. For any signed charge q
+at a and compactly supported C² test function f on ℝ³ it gives
+∫ Δf(x) V(x) dx = −(q/ε₀) f(a). The test may be nonzero at a.
+The potential at the pole has no pointwise physical interpretation.
+
+### Charge conservation
+
+The [Maxwell bridge](docs/PhyslibElectromagnetism/Interop/MaxwellBox.md) uses the corrected
+1873 equations at rest with μ, k > 0, smooth potentials, charge density and conduction
+current. In Physlib's conventions μ₀ = 4πμ and ε₀ = 1/k. The outward current through an
+ordered coordinate box equals the negative integral of the time derivative of charge
+density. The derivative stays inside the integral. In the example with density exp(t)
+and current (−x exp(t), 0, 0), the unit cube has outward current −exp(t).
+
 ### Flux through a box
 
 [BoxFlux](docs/PhyslibElectromagnetism/Fields/BoxFlux.md) uses Physlib's
@@ -200,7 +226,9 @@ The axiom check permits only `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Build and use
 
-Lean and Mathlib are both pinned to v4.36.0. From the repository root, run
+Lean and Mathlib are both pinned to v4.36.0. TauCeti uses the same revision as
+the Quantum Optics library. MaxwellLean uses our direct Physlib dependency.
+See the [licence and compatibility checks](interop/README.md). From the repository root, run
 
 ```sh
 lake exe cache get
@@ -213,21 +241,23 @@ The last two commands audit imports and axioms, then compare the compiled
 reference with the tracked files. Both leave the working tree untouched.
 
 In another Lake project with the same toolchain, add the following dependency
-and run `lake update PhyslibElectromagnetism`. The example pins the revision
-containing the port theorem below. Use the commit you checked when working
-from a different revision.
+and run `lake update PhyslibElectromagnetism`. This revision contains both
+the Coulomb bridge and the scattering theorem below. Use the commit you
+checked when working from a different revision.
 
 ```toml
 [[require]]
 name = "PhyslibElectromagnetism"
 git = "https://github.com/TonyXTYan/physlib_Electromagnetism"
-rev = "2a79b3c0ca24af8a6de03fc6211605b7d412b8c6"
+rev = "9c1a9d4940c6aeb9a8cbfc46aa7d07e1a2a0aa3a"
 ```
 
 ```lean
 import PhyslibElectromagnetism
 
 #check @PhyslibElectromagnetism.vacuumImpedance_sq
+#check @PhyslibElectromagnetism.pointParticle_scalarPotential_eq_coulombPotential
+#check @PhyslibElectromagnetism.integral_laplacian_mul_coulombPotential
 ```
 
 To inspect only the scattering result, save the following as a Lean file
@@ -247,6 +277,7 @@ import PhyslibElectromagnetism.Volume.Ports
 | `PhyslibElectromagnetism/` | Declarations, proofs and their docstrings. Import every module directly in the [library root](PhyslibElectromagnetism.lean). |
 | [docs/](docs/README.md) | Generated statements and declaration index. The [generator](scripts/AgentDocs.lean) reads the compiled library. |
 | [scout/](scout/README.md) | Survey of upstream work at the shared pin. Its inventory is independent of the local reference. |
+| [interop/](interop/README.md) | External proof catalogue, compatibility checks and optional combined project. |
 | `scripts/` | Axiom audit, reference generator and [website tools](scripts/docs_site.py). |
 
 After editing statements, docstrings or imports, run `lake build` and
@@ -255,7 +286,8 @@ After editing statements, docstrings or imports, run `lake build` and
 generated changes with their Lean sources. The axiom audit includes private
 helpers, so its count can exceed the number of public entries in the index.
 
-The [build](.github/workflows/build.yml) checks the library, axioms and generated reference.
+The [build](.github/workflows/build.yml) checks the library, axioms, external proof catalogue,
+TauCeti and MaxwellLean imports, and generated reference.
 The [website workflow](.github/workflows/docs-site.yml) builds the HTML documentation and
 deploys from `main` when GitHub Pages is enabled with GitHub Actions as its source.
 

@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-167 theorems and 61 definitions (with structures and instances) in
-39 files.
+173 theorems and 65 definitions (with structures and instances) in
+41 files.
 
 **How to find something**
 
@@ -41,6 +41,11 @@ they are out of date.
 
 - [Gauss flux through six coordinate faces](PhyslibElectromagnetism/Fields/BoxFlux.md): `PhyslibElectromagnetism.Fields.BoxFlux`, 11 theorems, 3 definitions
 - [Local energy balance in a linear medium](PhyslibElectromagnetism/Fields/Poynting.md): `PhyslibElectromagnetism.Fields.Poynting`, 3 theorems, 1 definition
+
+`Interop/`
+
+- [The Coulomb potential from TauCeti's fundamental solution](PhyslibElectromagnetism/Interop/Coulomb.md): `PhyslibElectromagnetism.Interop.Coulomb`, 4 theorems, 1 definition
+- [Charge balance for the corrected Maxwell equations](PhyslibElectromagnetism/Interop/MaxwellBox.md): `PhyslibElectromagnetism.Interop.MaxwellBox`, 2 theorems, 3 definitions
 
 `Metamaterials/`
 

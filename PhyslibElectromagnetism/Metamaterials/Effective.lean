@@ -27,8 +27,9 @@ namespace PhyslibElectromagnetism.Effective
 
 open Complex (I)
 
-/-- The Maxwell–Garnett dipole balance fixes a unique effective parameter
-away from the inclusion, host-referenced and collective poles. -/
+/-- The Maxwell–Garnett dipole balance has at most one admissible solution.
+The candidate must also satisfy `x + 2*h ≠ 0`, which can fail when the
+host parameter vanishes. -/
 theorem maxwell_garnett (h i x : ℂ) (f : ℝ)
     (hi : i + 2*h ≠ 0) (hx : x + 2*h ≠ 0)
     (hd : i + 2*h - f*(i-h) ≠ 0) :

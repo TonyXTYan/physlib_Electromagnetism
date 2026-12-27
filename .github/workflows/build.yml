@@ -21,6 +21,11 @@ jobs:
           use-mathlib-cache: true
       - name: Check root imports and declaration axioms
         run: lake env lean scripts/CheckAxioms.lean
+      - name: Check the external catalogue and imported TauCeti and Maxwell proofs
+        run: |
+          python3 -B -m unittest discover -s interop
+          lake env python3 -B interop/catalogue.py audit tau
+          lake env python3 -B interop/catalogue.py audit maxwell
       # docs/ is written from the compiled library. This fails if it is not what the library says now, and
       # reports the first missing, outdated or stale file without touching the checkout.
       - name: Check that docs/ is up to date

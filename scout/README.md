@@ -12,6 +12,7 @@ boundary hypotheses. The tables below retain the original survey priorities.
 | What can I import today? | [Physlib field guide](physlib.md) and the [compiled declaration index](physlib.tsv) |
 | What has landed since the pin? | [Upstream changes and open pull requests](physlib.md#upstream-changes-and-work-in-progress) |
 | What already exists elsewhere? | [Five sibling libraries, Mathlib, TauCeti and other formalisations](other-libraries.md) |
+| Which external proofs have been tried here? | [Searchable catalogue, bridge proofs and interoperability checks](../interop/README.md) |
 | What has this repository proved itself? | [Generated local reference](../docs/README.md) |
 | Where do numerical comparisons belong? | [EMKit](https://github.com/TonyXTYan/EMKit) for simulations and checks of particular algorithms |
 

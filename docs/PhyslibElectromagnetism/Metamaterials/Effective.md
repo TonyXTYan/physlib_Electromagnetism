@@ -11,8 +11,9 @@ assumptions identifies a local bulk medium from an arbitrary microstructure.
 
 ### `PhyslibElectromagnetism.Effective.maxwell_garnett`
 
-The Maxwell–Garnett dipole balance fixes a unique effective parameter
-away from the inclusion, host-referenced and collective poles.
+The Maxwell–Garnett dipole balance has at most one admissible solution.
+The candidate must also satisfy `x + 2*h ≠ 0`, which can fail when the
+host parameter vanishes.
 
 ```lean
 theorem PhyslibElectromagnetism.Effective.maxwell_garnett (h i x : ℂ) (f : ℝ) (hi : i + 2 * h ≠ 0)

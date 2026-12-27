@@ -23,14 +23,17 @@ material outside `docs/`. CI checks the build, axioms and reference on pushes an
 ## Proofs
 
 - Check Mathlib, the pinned [Physlib fork](https://github.com/TonyXTYan/physlib), upstream proposals
-  and the related libraries before designing a proof. Prefer imports over copied code.
+  and the [external catalogue](interop/README.md) before designing a proof. Prefer a direct
+  import, then a bridge. Document any remaining gap before proving a result from scratch.
+  Run the pin, licence and axiom checks there before promoting a candidate to the library.
 - Keep the Lean, Mathlib and Physlib pins aligned with the sibling libraries. Route changes to
   Physlib itself through the fork.
 - Make the hypotheses explicit in the docstring, README and pull request. Check that they are
   satisfiable. State units, orientation, field conventions, regularity and the treatment of sources.
 - No `sorry`, `native_decide` or added axioms. Only `propext`, `Classical.choice` and `Quot.sound` are
   allowed. Give new Lean files the sibling Apache 2.0 header and import each module in
-  `PhyslibElectromagnetism.lean`.
+  `PhyslibElectromagnetism.lean`. Keep optional interoperability probes under `interop/probes/`
+  outside this import list until their dependencies are compatible.
 
 ## Changes and records
 
