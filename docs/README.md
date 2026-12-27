@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-145 theorems and 59 definitions (with structures and instances) in
-33 files.
+167 theorems and 61 definitions (with structures and instances) in
+39 files.
 
 **How to find something**
 
@@ -94,6 +94,15 @@ they are out of date.
 `Vacuum/`
 
 - [Impedance of free space](PhyslibElectromagnetism/Vacuum/Impedance.md): `PhyslibElectromagnetism.Vacuum.Impedance`, 3 theorems, 1 definition
+
+`Volume/`
+
+- [Sensitivity of a finite electromagnetic evolution](PhyslibElectromagnetism/Volume/Adjoint.md): `PhyslibElectromagnetism.Volume.Adjoint`, 3 theorems, 0 definitions
+- [Edge voltages, face fluxes and dielectric averages](PhyslibElectromagnetism/Volume/Geometry.md): `PhyslibElectromagnetism.Volume.Geometry`, 3 theorems, 0 definitions
+- [Transverse radiation from equivalent surface currents](PhyslibElectromagnetism/Volume/NearFar.md): `PhyslibElectromagnetism.Volume.NearFar`, 3 theorems, 1 definition
+- [Travelling-wave ports and coherent passivity](PhyslibElectromagnetism/Volume/Ports.md): `PhyslibElectromagnetism.Volume.Ports`, 3 theorems, 0 definitions
+- [Geometric references for periodic resonator cells](PhyslibElectromagnetism/Volume/UnitCells.md): `PhyslibElectromagnetism.Volume.UnitCells`, 3 theorems, 0 definitions
+- [Work and stability for an adjoint pair of staggered curl updates](PhyslibElectromagnetism/Volume/Yee.md): `PhyslibElectromagnetism.Volume.Yee`, 7 theorems, 1 definition
 
 `Waves/`
 

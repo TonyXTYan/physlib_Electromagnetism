@@ -4,6 +4,16 @@ Classical electromagnetism in Lean 4, built on the same
 [Physlib revision](https://github.com/TonyXTYan/physlib/tree/9e41c325e7102c87ca15c8f293f622672c34a3e3)
 as the other `physlib_*` libraries.
 
+## Find a result
+
+| I want to… | Start here |
+| --- | --- |
+| Check the exact statement of a theorem | [Module index](docs/README.md) · [searchable declaration list](docs/declarations.tsv) · [root imports](PhyslibElectromagnetism.lean) |
+| Follow a calculation from geometry to a detector | [Three-dimensional fields](#three-dimensional-fields) · [periodic waves](#metamaterials-and-periodic-waves) · [complex amplitudes](#complex-waves) |
+| Find a material or propagation law | [Field models](#six-field-and-material-models) · [nonlinear optics and magnetism](#nonlinear-optics-dielectrics-and-magnetism) |
+| Check conservation, units or signs | [Local laws](#what-this-library-proves) · [box flux](#flux-through-a-box) · [vacuum impedance](#vacuum-impedance) |
+| Reproduce an audit or import a module | [Build and use](#build-and-use) · [axiom checker](scripts/CheckAxioms.lean) |
+
 **[Read the survey](scout/README.md)** or search the [481 declarations in Physlib and PhyslibAlpha](scout/physlib.tsv).
 The [field guide](scout/physlib.md) explains the assumptions behind Maxwell's equations, gauge transformations,
 waves and singular sources. It distinguishes results at the pin from newer upstream work.
@@ -28,6 +38,33 @@ For example, a uniform E(t) = E₀ + t v, constant H and J = −ε v realise the
 local curl equations. The energy balance is pointwise. It makes no assertion about
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
+
+### Three-dimensional fields
+
+Read the following in calculation order. Each link opens the exact declarations,
+including the hypotheses. Take E and impedance-scaled H in V/m. The staggered
+update uses real fields and the radiation formula uses complex peak amplitudes.
+
+| Question | Result and scope |
+| --- | --- |
+| How do samples represent a physical cell? | [Geometry](docs/PhyslibElectromagnetism/Volume/Geometry.md) gives exact midpoint voltage for an affine component and flux for a bilinear normal field. The dielectric energy average assumes a common tangential field. |
+| What is the geometric reference for a resonator? | [UnitCells](docs/PhyslibElectromagnetism/Volume/UnitCells.md) gives the moment of a prescribed thin arc current with a straight return across the gap, the fraction occupied by a cylindrical wire and the volume partition of two perforated films. |
+| What controls the field energy? | [Yee](docs/PhyslibElectromagnetism/Volume/Yee.md) requires paired adjoint couplings on real inner-product spaces. Signed work determines the change in staggered energy. A coupling bound strictly below two gives positivity. A three-dimensional Fourier symbol bound and a Bloch rotation identity are separate results. |
+| Is a measured scattering pair passive? | [Ports](docs/PhyslibElectromagnetism/Volume/Ports.md) separates flux for a real admittance and preserves power under lossless reference shifts. For power-normalised symmetric reciprocal ports, test both coherent combinations with `Ports.passive_iff`. |
+| What is the polarisation at infinity? | [NearFar](docs/PhyslibElectromagnetism/Volume/NearFar.md) assumes the equivalent-current formula in a homogeneous lossless exterior. A unit ray gives a transverse field and outward flux. A matched Huygens pair cancels backwards. |
+| How does a material change affect a trace? | [Adjoint](docs/PhyslibElectromagnetism/Volume/Adjoint.md) pairs any finite linearised trajectory with its reverse recurrence. Initial variations and terminal costates vanish. Sources and the time grid are fixed. A differentiable nonzero relative permittivity gives the local reciprocal derivative. |
+
+For example, take real reflection and transmission amplitudes $r=t=3/5$.
+A single incident wave returns only $18/25$ of its power, yet equal coherent
+inputs each acquire an amplitude factor $6/5$. This fails the even-channel
+bound in `Ports.passive_iff`. The choice $r=0$, $t=1$ satisfies both bounds.
+For the adjoint identity, a single free electric component, zero curls and a
+constant applied impulse divided by a positive permittivity give a scalar case.
+
+These statements leave the derivation of an effective index from a particular
+structure, time-window error, mesh convergence and floating-point roundoff
+to separate analysis. In particular, the solver must justify its own boundary
+stencil before applying the discrete work theorem.
 
 ### Metamaterials and periodic waves
 
@@ -185,6 +222,20 @@ import PhyslibElectromagnetism
 
 #check @PhyslibElectromagnetism.vacuumImpedance_sq
 ```
+
+To inspect only the scattering result, save the following as a Lean file
+in the project and run `lake env lean` with its path.
+
+```lean
+import PhyslibElectromagnetism.Volume.Ports
+
+#check PhyslibElectromagnetism.Ports.passive_iff
+#print axioms PhyslibElectromagnetism.Ports.passive_iff
+```
+
+Edit declarations and docstrings in [the Lean sources](PhyslibElectromagnetism/).
+The [reference generator](scripts/AgentDocs.lean) owns all of `docs/`.
+Keep the [upstream survey](scout/README.md) separate when refreshing the reference.
 
 The [build](.github/workflows/build.yml) checks the library, axioms and generated reference.
 The [website workflow](.github/workflows/docs-site.yml) builds the HTML documentation and

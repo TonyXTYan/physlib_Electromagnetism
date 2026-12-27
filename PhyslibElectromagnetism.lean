@@ -35,3 +35,9 @@ import PhyslibElectromagnetism.Metamaterials.Photonic
 import PhyslibElectromagnetism.Metamaterials.Grating
 import PhyslibElectromagnetism.Metamaterials.Transformation
 import PhyslibElectromagnetism.Metamaterials.Modulation
+import PhyslibElectromagnetism.Volume.Yee
+import PhyslibElectromagnetism.Volume.Geometry
+import PhyslibElectromagnetism.Volume.UnitCells
+import PhyslibElectromagnetism.Volume.Ports
+import PhyslibElectromagnetism.Volume.NearFar
+import PhyslibElectromagnetism.Volume.Adjoint
