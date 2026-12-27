@@ -21,6 +21,8 @@ jobs:
           use-mathlib-cache: true
       - name: Check root imports and declaration axioms
         run: lake env lean scripts/CheckAxioms.lean
+      # docs/ is written from the compiled library. This fails if it is not what the library says now, and
+      # reports the first missing, outdated or stale file without touching the checkout.
       - name: Check that docs/ is up to date
         run: |
           lake env lean --run scripts/AgentDocs.lean --check || {
