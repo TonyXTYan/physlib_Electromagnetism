@@ -49,6 +49,23 @@ local curl equations. The energy balance is pointwise. It makes no assertion abo
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
 
+### Optical cavities, interferometers and laser dynamics
+
+| Model | What follows from the assumptions |
+| --- | --- |
+| [Two mirrors](docs/PhyslibElectromagnetism/Optics/Etalon.md) | At normal incidence, real mirror amplitude reflectivities a and b and one-way power survival p give round-trip field retention g = abp. For 0 ≤ g < 1 the Airy denominator stays positive. The reflected phasor gives critical coupling at a = bp. Transmission, reflection and absorption exhaust the incident power. The half-power and ring-down results distinguish linewidth from energy lifetime. |
+| [Paraxial beam](docs/PhyslibElectromagnetism/Optics/Etalon.md) | For finite nonzero radii, the two-mirror ABCD product has determinant one. Strict stability requires 0 < (1−L/R₁)(1−L/R₂) < 1. The inverse Gaussian beam parameter is a fixed point of the unimodular round trip. For instance L = 0.1 m and radii 0.3 and 0.2 m satisfy the test. |
+| [Interference](docs/PhyslibElectromagnetism/Optics/Interference.md) | Two incident field magnitudes in √W, a phase in radians and coherence magnitude in [0,1] give complementary output powers at a balanced combiner. Equal nonzero inputs attain the coherence bound on visibility. The results cover the Michelson quarter-wave swap, a circular vacuum Sagnac loop in lab time and the rectangular average of a heterodyne beat. |
+| [Class-B laser](docs/PhyslibElectromagnetism/Optics/Laser.md) | For a uniform, unit-loss mode without spontaneous input the positive steady intensity is pump minus one in threshold units. The linearised equations give a damped oscillator. Two positive powers sampling the same gain have logarithmic ratio slope equal to their loss difference divided by photon lifetime. With distinct profiles, the two-bin saturation equations quantify how different losses permit coexistence. |
+
+The [QMKit two-mirror proofs](https://github.com/TonyXTYan/QMKit/blob/d059297cb4d51ea6bba5e375e7087ea647de64d8/lean/QMKitChecks/Laser.lean)
+are adapted under the [MIT licence](LICENSE-QMKit). This keeps the
+ABCD calculation usable without importing the teaching kit. The pinned
+Physlib inventory and interoperability catalogue supply no corresponding
+end-to-end result for these cavity, combiner and spatial competition
+models. The theorems describe ideal fields and deterministic rate
+equations. They give no numerical integration or roundoff guarantee.
+
 ### Three-dimensional fields
 
 Read the following in calculation order. Each link opens the exact declarations,

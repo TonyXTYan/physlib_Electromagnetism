@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-173 theorems and 65 definitions (with structures and instances) in
-41 files.
+196 theorems and 69 definitions (with structures and instances) in
+44 files.
 
 **How to find something**
 
@@ -82,7 +82,10 @@ they are out of date.
 
 `Optics/`
 
+- [Passive two-mirror cavity](PhyslibElectromagnetism/Optics/Etalon.md): `PhyslibElectromagnetism.Optics.Etalon`, 9 theorems, 3 definitions
 - [Two-sided Fresnel scattering in a fixed tangential basis](PhyslibElectromagnetism/Optics/Fresnel.md): `PhyslibElectromagnetism.Optics.Fresnel`, 5 theorems, 1 definition
+- [Two-path interference](PhyslibElectromagnetism/Optics/Interference.md): `PhyslibElectromagnetism.Optics.Interference`, 7 theorems, 1 definition
+- [Class-B laser dynamics with spatial saturation](PhyslibElectromagnetism/Optics/Laser.md): `PhyslibElectromagnetism.Optics.Laser`, 7 theorems, 0 definitions
 
 `Radiation/`
 
