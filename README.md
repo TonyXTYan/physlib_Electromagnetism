@@ -79,8 +79,8 @@ have the required Jacobian and give a gauge primitive on each overlap interval.
 The radial shifts agree with [GRKit](https://github.com/TonyXTYan/GRKit/blob/0a15a86/crates/grkit-metric/src/kerr_schild.rs)
 after adding r to Kerr–Schild time. At M = 3, a = Q = 2, r = 4, u = 0,
 Δ vanishes and Gᵣψ = 8πTᵣψ = 1/32. Both charts exclude Σ = 0 and
-the axes. This local extension leaves the maximal spacetime and any
-distributional source at the singularity open.
+the axes. The extension below treats the horizons and axes separately. A
+distributional source at the singularity remains open.
 
 We use G = c = 1, Gaussian charge, signature (−,+,+,+), orientation
 (t,x¹,x²,x³) and Fᵢ₀ = Eᵢ in a local inertial frame. With w = √(−det g),
@@ -126,6 +126,39 @@ separate numerical tests.
   law with J = Ma hold within this family, with differentiable parameter paths for the first law.
 - In [Reissner–Nordström](docs/PhyslibElectromagnetism/Curved/EinsteinMaxwell.md), A = −Q/r dt and f = 1 − 2M/r + Q²/r² − Λr²/3 solve both Maxwell equations and G + Λg = 8πT for arbitrary Λ. This spherical chart requires r ≠ 0, f ≠ 0 and sin θ ≠ 0. [Radial fields](docs/PhyslibElectromagnetism/Curved/Radial.md) derive Fᵣₜ = Q/r² and the volume. [Source](docs/PhyslibElectromagnetism/Curved/Source.md) identifies the metric derivative with the Einstein tensor at Λ = 0.
 
+#### Extending the rotating solution
+
+For M > 0 and 0 < a² + Q² < M², the two positive roots are simple. At either root h use
+r = h + UV and a co-rotating angle. On V ≠ 0 the advanced time is
+(h² + a²) log|V|/(h−M). The [signed maps](docs/PhyslibElectromagnetism/Curved/SignedCharts.md)
+are analytic on both components. Their [Jacobians](docs/PhyslibElectromagnetism/Curved/Crossing.md)
+recover the advanced metric and potential after adding d(Qh log|V|/(h−M)) to the pulled-back
+potential. The [bifurcation metric](docs/PhyslibElectromagnetism/Curved/Bifurcation.md)
+has determinant −((h²+a²)/(h−M))²Σ² even at U = V = 0, away from the axes and ring.
+
+The [angular transition](docs/PhyslibElectromagnetism/Curved/AxisTransition.md) uses
+X + iY = √(1−u²) exp(iφ) in either open hemisphere. The [metric and potential](docs/PhyslibElectromagnetism/Curved/AxisOverlap.md)
+agree on all tangent vectors. The [disk determinant](docs/PhyslibElectromagnetism/Curved/AxisDeterminant.md)
+is the above determinant divided by u². This gives analytic coefficients at both poles and an
+analytic Faraday field satisfying dF = 0. The direct Einstein and sourced Maxwell calculations
+in the advanced chart do not yet cover the bifurcation surface or the axes in these coordinates.
+
+The [gluing](docs/PhyslibElectromagnetism/Curved/Tower.md) identifies the strip between the
+roots at the same integer level for V > 0 and at the next for V < 0. The
+[periodic projection](docs/PhyslibElectromagnetism/Curved/Projection.md) descends to the
+[spherical quotient](docs/PhyslibElectromagnetism/Curved/SphericalTower.md), which is Hausdorff,
+second countable and [locally four-dimensional](docs/PhyslibElectromagnetism/Curved/SphericalAtlas.md).
+For a ≠ 0 it is [path connected](docs/PhyslibElectromagnetism/Curved/SphericalPaths.md).
+The off-equatorial [principal null rays](docs/PhyslibElectromagnetism/Curved/Principal.md)
+with 0 < |u| < 1 run through both horizons and r = 0 for every real affine parameter r.
+
+For Q ≠ 0 the [Ricci contraction](docs/PhyslibElectromagnetism/Curved/RingSingularity.md)
+RᵢⱼRⁱʲ = 4Q⁴/Σ⁴ diverges at the ring. With a finite limiting value of the continued scalar,
+a new endpoint in any Hausdorff extension must [escape](docs/PhyslibElectromagnetism/Curved/Escape.md)
+every bound on the level and |U|, |V| in the chart of the nearer root. This leaves unrestricted
+inextendibility open, including the analysis of curves escaping all such bounds. The construction
+uses two distinct horizons and makes no claim about an extremal tower.
+
 #### Charged matter, waves and plasma
 
 | Question | Proof and assumptions |
@@ -151,6 +184,23 @@ curved-spacetime tails. In [rectilinear motion](docs/PhyslibElectromagnetism/Cur
 mass and nonzero charge admit a zero-field runaway. For positive charge and a prescribed continuous pulse
 max(0,τ(T−τ)), T > 0, future boundedness forces acceleration before the pulse.
 
+**Static charge in Schwarzschild.** For M > 0 and a point charge q at b > 2M, the
+[Copson field](docs/PhyslibElectromagnetism/Curved/CopsonMaxwell.md) satisfies both vacuum Maxwell
+laws off the source on the regular chart. The [flux integral](docs/PhyslibElectromagnetism/Curved/CopsonCharge.md)
+and zero enclosed charge on one sphere between the horizon and b fix the Linet correction.
+A [Green identity](docs/PhyslibElectromagnetism/Curved/ElectrostaticUniqueness.md) gives
+[uniqueness](docs/PhyslibElectromagnetism/Curved/LinetUniqueness.md) among regular axisymmetric
+vacuum additions with continuous flux derivatives, constant horizon trace and zero trace at infinity
+in angular L². [Symmetric splitting](docs/PhyslibElectromagnetism/Curved/SmithWill.md) along the
+axis at areal radii b ± s gives the outward local force q²M/b³ for q ≠ 0. Differentiating the
+regular self-energy q²M/(2b²) gives the same result.
+
+In the [curved reaction model](docs/PhyslibElectromagnetism/Curved/SelfForce.md) the projected jerk
+and Ricci terms vanish on the static worldline. The [history integral](docs/PhyslibElectromagnetism/Curved/StaticHistory.md)
+then gives the same force if differentiation is dominated and its potential per unit charge locally
+represents this regular static vacuum correction up to a C² gauge. Constructing the retarded Green
+function and deriving that representation or a general regularisation prescription remain open.
+
 **Scattering.** For M > 0, ω > 0 and positive angular degree ℓ, the
 [phase rotation](docs/PhyslibElectromagnetism/Curved/Interaction.md) removes the Schwarzschild radial
 pole. [Picard iteration](docs/PhyslibElectromagnetism/Curved/RadialFlow.md) on finitely many subintervals
@@ -164,8 +214,18 @@ both Maxwell laws for odd axisymmetric modes on the regular exterior with sin θ
 from infinity and no outward wave from the horizon,
 [transmitted power](docs/PhyslibElectromagnetism/Curved/SchwarzschildWaves.md) is at least
 2/(1+exp(ℓ(ℓ+1)/(2Mω))). The resulting electric field is nonzero somewhere on every exterior sphere for
-some phase. The result concerns real frequencies and leaves angular completeness and general initial data
-open.
+some phase.
+
+[Vector harmonics](docs/PhyslibElectromagnetism/Curved/VectorHarmonic.md) and
+[duality](docs/PhyslibElectromagnetism/Curved/PolarisedScattering.md) extend this to both parities,
+all orders 0 ≤ m ≤ ℓ and both real azimuthal phases when m > 0. For a countable list of such
+positive-frequency channels, the [two-ended map](docs/PhyslibElectromagnetism/Curved/ChannelSpace.md)
+is unitary in the ℓ² norm of radial amplitudes. [Infinite packets](docs/PhyslibElectromagnetism/Curved/InfiniteWaves.md)
+with normally convergent fields and first derivatives solve both Maxwell laws and can be chosen
+nonzero on a prescribed exterior sphere. [Approximation](docs/PhyslibElectromagnetism/Curved/PacketDensity.md)
+preserves any prescribed finite set of amplitudes and converges in both incident and outgoing
+norms. This density result concerns discrete channels. Angular completeness for general initial
+data, continuous-frequency scattering and rotating backgrounds remain open.
 
 **Planar shocks.** The [weak conservation law](docs/PhyslibElectromagnetism/Curved/Shock.md) for planar
 constant states in a moving box gives the Rankine–Hugoniot conditions and the oriented entropy inequality.
@@ -178,6 +238,20 @@ velocities 15/17 and 3/5, positive thermal pressures and increasing entropy. Rev
 currents but violates the entropy condition. A tangential magnetic jump allows a sheet current. These
 local orthonormal-frame results leave general curved shocks and well-posedness of the coupled evolution
 open.
+
+**Expanding magnetofluids.** In axisymmetric Bianchi I use proper time, scale factors A,A,D,
+Λ = 0, unit baryon rest mass, comoving neutral matter, p = (γ−1)U and an axial field with
+Fₓᵧ = A²B. Assume A,D,n,U > 0. The [coupled equations](docs/PhyslibElectromagnetism/Curved/BianchiSolution.md)
+are equivalent to a seven-variable nonlinear evolution with the Hamiltonian constraint at one
+time. A single potential m x dy supplies the magnetic field, with constant m = A²B.
+The [local flow](docs/PhyslibElectromagnetism/Curved/BianchiFlow.md) is unique. For γ ≥ 1
+and initially positive total expansion θ = 2H + K, the
+[future flow](docs/PhyslibElectromagnetism/Curved/BianchiFuture.md) exists for all future proper
+times, preserves the constraint and is Lipschitz on bounded initial sets over finite time intervals.
+The [volume](docs/PhyslibElectromagnetism/Curved/BianchiDecay.md) grows without bound.
+The [late-time limits](docs/PhyslibElectromagnetism/Curved/BianchiIsotropy.md) are H/θ,K/θ → 1/3
+and B/θ → 0. These proofs use spatial homogeneity. Geodesic completeness and well-posedness
+for general spatially varying GRMHD remain open.
 
 ### Three-dimensional fields
 
