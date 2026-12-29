@@ -46,3 +46,6 @@ import PhyslibElectromagnetism.Volume.Adjoint
 import PhyslibElectromagnetism.Optics.Etalon
 import PhyslibElectromagnetism.Optics.Interference
 import PhyslibElectromagnetism.Optics.Laser
+import PhyslibElectromagnetism.Optics.MaxwellSlab
+import PhyslibElectromagnetism.Optics.Coherence
+import PhyslibElectromagnetism.Optics.Medium

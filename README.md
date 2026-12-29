@@ -66,6 +66,75 @@ end-to-end result for these cavity, combiner and spatial competition
 models. The theorems describe ideal fields and deterministic rate
 equations. They give no numerical integration or roundoff guarantee.
 
+### Starting assumptions for the optical models
+
+These proof chains distinguish constitutive physics, boundary conditions
+and measurement from consequences of the equations. All three use exact
+arithmetic. The [EMKit optical bench](https://github.com/TonyXTYan/EMKit/pull/25)
+checks the conventions numerically.
+
+**A lossless slab.** [MaxwellSlab](docs/PhyslibElectromagnetism/Optics/MaxwellSlab.md)
+starts from a one-dimensional harmonic field in a linear homogeneous
+medium with positive absolute ε and μ. The loop equation uses the two
+quadratures of exp(−iωt). The exterior is the same on both sides, with
+unit incident field, no wave incident from the right and no sheet sources.
+
+1. `loop` turns a time derivative of harmonic flux into an integrated curl
+   equation. `dispersion` recovers the signed admittance and dispersion
+   relation for a running exterior wave. `cycle_flux` averages the real
+   Poynting flux over one period.
+2. `airy_from_integrals` constructs differentiable fields from continuous
+   profiles satisfying the integral equations. `propagate` solves the
+   two characteristic equations for H ± YE by integrating factors, with
+   Y = √(ε/μ). The travelling waves inside the slab are a consequence.
+3. `reflection` eliminates the unknown exit field and proves that the
+   feedback denominator is nonzero. The phasor theorem in Etalon gives
+   the power law. `existence` constructs a solution for arbitrary positive
+   material parameters, including nonzero index contrast.
+
+This does not derive arbitrary mirror reflectivities from coatings,
+the paraxial approximation from Maxwell theory or a scattering solution
+for a finite aperture.
+
+**Interference.** [Coherence](docs/PhyslibElectromagnetism/Optics/Coherence.md)
+uses linear superposition and square-law detection in a complex inner
+product space. The inner product is conjugate-linear in the first input.
+The norm squared is power in watts. `balanced_interface` derives a
+sum-and-difference combiner for admittance ratio (1+√2)² from tangential
+continuity. For a general balanced combiner, `splitting` fixes the
+normalisation from energy conservation. `contrast_bounds` and
+`from_fields` recover the scalar port equations from field overlap,
+including the phase offset and zero cross term for orthogonal fields.
+A dark port caused by destructive interference differs from absence of
+both inputs, where normalised fringe visibility is undefined. Detector
+conversion to current, shot noise and electronic response remain external.
+
+**Resonant gain.** [Medium](docs/PhyslibElectromagnetism/Optics/Medium.md)
+takes a rotating-wave, Markovian two-level generator and a single
+semiclassical cavity envelope. With the excited level first, D is
+population difference and P is twice the real coherence. The model
+restricts the drive and coherence to the resonant real sector.
+
+1. `bloch` evaluates the Hamiltonian commutator and the pump, decay and
+   dephasing jumps. `physical` proves D²+P² ≤ 1 is preserved throughout
+   any differentiable solution with nonnegative rates.
+2. For pump u, decay d, dephasing h and amplitude loss l, write
+   Γ = (u+d)/2+h, A = 1/(u+d), B = gk/(Γl), J = Ag²/Γ. The field obeys
+   E′ = kP−lE. The normalised variables are x = BD, s = JE² and
+   r = AB(u−d). Compare with EMKit for u ≥ d, positive g,k,l and u+d > 0.
+3. `reduction` gives the exact residual. The right sides of the class-B
+   equations for Ax′ and s′/(2l) acquire opposite corrections of magnitude
+   |ABgE P′/Γ|. `stationary` removes them at equilibrium. `bright_example`
+   checks a nonzero physical steady state, with r = 3 and s = 2.
+4. With F = gED and |F′| ≤ M, `tracking` bounds |P′(T)| by
+   exp(−ΓT)|P′(0)| + (1−exp(−ΓT))M/Γ. This is a local model residual
+   estimate. It requires control of the drive and does not bound the
+   accumulated error in the field and inversion.
+
+The atom–bath coupling rates, single-mode field equation and rotating-wave
+approximation are inputs. Multimode spatial saturation, spontaneous
+injection into the cavity and stochastic emission require further models.
+
 ### Three-dimensional fields
 
 Read the following in calculation order. Each link opens the exact declarations,

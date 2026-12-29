@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-196 theorems and 69 definitions (with structures and instances) in
-44 files.
+215 theorems and 76 definitions (with structures and instances) in
+47 files.
 
 **How to find something**
 
@@ -82,10 +82,13 @@ they are out of date.
 
 `Optics/`
 
+- [Coherence from incident field overlap](PhyslibElectromagnetism/Optics/Coherence.md): `PhyslibElectromagnetism.Optics.Coherence`, 5 theorems, 1 definition
 - [Passive two-mirror cavity](PhyslibElectromagnetism/Optics/Etalon.md): `PhyslibElectromagnetism.Optics.Etalon`, 9 theorems, 3 definitions
 - [Two-sided Fresnel scattering in a fixed tangential basis](PhyslibElectromagnetism/Optics/Fresnel.md): `PhyslibElectromagnetism.Optics.Fresnel`, 5 theorems, 1 definition
 - [Two-path interference](PhyslibElectromagnetism/Optics/Interference.md): `PhyslibElectromagnetism.Optics.Interference`, 7 theorems, 1 definition
 - [Class-B laser dynamics with spatial saturation](PhyslibElectromagnetism/Optics/Laser.md): `PhyslibElectromagnetism.Optics.Laser`, 7 theorems, 0 definitions
+- [Airy reflection from a differential Maxwell boundary problem](PhyslibElectromagnetism/Optics/MaxwellSlab.md): `PhyslibElectromagnetism.Optics.MaxwellSlab`, 7 theorems, 3 definitions
+- [From a two-level dissipative generator to the class-B equations](PhyslibElectromagnetism/Optics/Medium.md): `PhyslibElectromagnetism.Optics.Medium`, 7 theorems, 3 definitions
 
 `Radiation/`
 
