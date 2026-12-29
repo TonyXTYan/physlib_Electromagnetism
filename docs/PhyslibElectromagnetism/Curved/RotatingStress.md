@@ -150,6 +150,64 @@ Hypotheses:
 
 - `h : PhyslibElectromagnetism.Curved.Rotating.weight a x ≠ 0`
 
+### `PhyslibElectromagnetism.Curved.Rotating.shape`
+
+Common shape of the mixed stress density for the electric and magnetic profiles.
+
+```lean
+def PhyslibElectromagnetism.Curved.Rotating.shape (a B Y : ℝ)
+  (i j : PhyslibElectromagnetism.Curved.Idx) : ℝ
+```
+
+Definition:
+
+```lean
+def shape (a B Y : ℝ) (i j : Idx) :=
+  if i = T₀ then if j = T₀ then -(B+a^2*Y) else if j = P₃ then 2*a*B*Y else 0
+  else if i = P₃ then if j = T₀ then -2*a else if j = P₃ then B+a^2*Y else 0
+  else if i = R₁ ∧ j = R₁ then -(B-a^2*Y) else if i = U₂ ∧ j = U₂ then B-a^2*Y else 0
+```
+
+### `PhyslibElectromagnetism.Curved.Rotating.mixed_profile`
+
+The mixed stress density of the aligned two-form is independent of Δ.
+
+```lean
+theorem PhyslibElectromagnetism.Curved.Rotating.mixed_profile (a B Y f b : ℝ)
+  (i j : PhyslibElectromagnetism.Curved.Idx) :
+  2 *
+      PhyslibElectromagnetism.Curved.mixed
+        (PhyslibElectromagnetism.Curved.Rotating.mixed (-B * f) (-a * Y * b) (-a * f) (-b))
+        (PhyslibElectromagnetism.Curved.Rotating.mixed f (a * b) (-a * Y * f) (-B * b)) i j =
+    (f ^ 2 + b ^ 2) * PhyslibElectromagnetism.Curved.Rotating.shape a B Y i j
+```
+
+### `PhyslibElectromagnetism.Curved.Rotating.lower_mixed_stress`
+
+Lowering the mixed stress density recovers the covariant source
+for any symmetric inverse metric with both contraction identities.
+
+```lean
+theorem PhyslibElectromagnetism.Curved.Rotating.lower_mixed_stress (w : ℝ)
+  (g gi F : PhyslibElectromagnetism.Curved.Tensor)
+  (hs : ∀ (i j : PhyslibElectromagnetism.Curved.Idx), gi i j = gi j i)
+  (hgi : ∀ (i j : PhyslibElectromagnetism.Curved.Idx), ∑ k, g i k * gi k j = if i = j then 1 else 0)
+  (hig : ∀ (i j : PhyslibElectromagnetism.Curved.Idx), ∑ k, gi i k * g k j = if i = j then 1 else 0)
+  (i j : PhyslibElectromagnetism.Curved.Idx) :
+  ∑ k,
+      g i k *
+        (2 *
+          PhyslibElectromagnetism.Curved.mixed
+            (fun m n => w * PhyslibElectromagnetism.Curved.raise gi F m n) F k j) =
+    w * (8 * Real.pi * PhyslibElectromagnetism.Curved.stress g gi F i j)
+```
+
+Hypotheses:
+
+- `hs : ∀ (i j : PhyslibElectromagnetism.Curved.Idx), gi i j = gi j i`
+- `hgi : ∀ (i j : PhyslibElectromagnetism.Curved.Idx), ∑ k, g i k * gi k j = if i = j then 1 else 0`
+- `hig : ∀ (i j : PhyslibElectromagnetism.Curved.Idx), ∑ k, gi i k * g k j = if i = j then 1 else 0`
+
 ### `PhyslibElectromagnetism.Curved.Rotating.stress_eq`
 
 All covariant components of the source, calculated from dA and the

@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
+public import PhyslibElectromagnetism.Curved.ChartJet
 public import PhyslibElectromagnetism.Curved.RotatingStress
 public import PhyslibAlpha.Relativity.General.CoordinateMetric.Einstein
 import Mathlib.Tactic.FinCases
@@ -35,123 +36,6 @@ local notation "U₂" => (Sum.inr 1 : Idx)
 local notation "P₃" => (Sum.inr 2 : Idx)
 
 variable {M a Q : ℝ} {x : SpaceTime 3}
-
-/-- A scalar field with its certified first partial derivatives on the
-regular chart, in the order t,r,u,φ. -/
-structure Jet (M a Q : ℝ) where
-  val : SpaceTime 3 → ℝ
-  slope : Idx → SpaceTime 3 → ℝ
-  diff : ∀ {x}, regular M a Q x → DifferentiableAt ℝ val x
-  correct : ∀ {x}, regular M a Q x → ∀ i, ∂_ i val x = slope i x
-
-namespace Jet
-
-/-- Constant scalar on the chart. -/
-def C (c : ℝ) : Jet M a Q :=
-  ⟨fun _ => c, fun _ _ => 0, fun _ => differentiableAt_const _, fun _ i => deriv_const_at i c _⟩
-
-/-- The coordinate function with its Kronecker derivative. -/
-def coord (j : Idx) : Jet M a Q :=
-  ⟨fun z => z j, fun i _ => if i = j then 1 else 0,
-    fun _ => differentiableAt_coord j _, fun _ i => deriv_apply_self j i _⟩
-
-/-- The zero field and its four vanishing derivatives. -/
-instance : Zero (Jet M a Q) := ⟨C 0⟩
-
-/-- Pointwise addition with the chart derivative of a sum. -/
-instance : Add (Jet M a Q) := ⟨fun f g =>
-  ⟨fun z => f.val z + g.val z, fun i z => f.slope i z + g.slope i z,
-    fun hx => (f.diff hx).add (g.diff hx), fun hx i => by
-      rw [deriv_add_at i (f.diff hx) (g.diff hx), f.correct hx, g.correct hx]⟩⟩
-
-/-- Pointwise subtraction with the chart derivative of a difference. -/
-instance : Sub (Jet M a Q) := ⟨fun f g =>
-  ⟨fun z => f.val z - g.val z, fun i z => f.slope i z - g.slope i z,
-    fun hx => (f.diff hx).sub (g.diff hx), fun hx i => by
-      rw [deriv_sub_at i (f.diff hx) (g.diff hx), f.correct hx, g.correct hx]⟩⟩
-
-/-- Pointwise multiplication with the chart product rule. -/
-instance : Mul (Jet M a Q) := ⟨fun f g =>
-  ⟨fun z => f.val z * g.val z, fun i z => f.slope i z * g.val z + f.val z * g.slope i z,
-    fun hx => (f.diff hx).mul (g.diff hx), fun hx i => by
-      rw [deriv_mul_at i (f.diff hx) (g.diff hx), f.correct hx, g.correct hx]⟩⟩
-
-/-- Negation of both the field and its first derivatives. -/
-instance : Neg (Jet M a Q) := ⟨fun f =>
-  ⟨fun z => -f.val z, fun i z => -f.slope i z,
-    fun hx => (f.diff hx).neg, fun hx i => by rw [deriv_neg_at, f.correct hx]⟩⟩
-
-/-- Reciprocal only needs a nonvanishing denominator on the regular set. -/
-def recip (f : Jet M a Q) (h : ∀ {z}, regular M a Q z → f.val z ≠ 0) : Jet M a Q :=
-  ⟨fun z => (f.val z)⁻¹, fun i z => -f.slope i z * (f.val z)⁻¹ * (f.val z)⁻¹,
-    fun hx => (f.diff hx).inv (h hx), fun hx i => by
-      rw [deriv_inv_at i (f.diff hx) (h hx), f.correct hx]⟩
-
-variable (f g : Jet M a Q) (i : Idx) (z : SpaceTime 3)
-@[simp] private theorem zero_v : (0 : Jet M a Q).val z = 0 := rfl
-@[simp] private theorem zero_d : (0 : Jet M a Q).slope i z = 0 := rfl
-@[simp] private theorem add_v : (f+g).val z = f.val z + g.val z := rfl
-@[simp] private theorem add_d : (f+g).slope i z = f.slope i z + g.slope i z := rfl
-@[simp] private theorem sub_v : (f-g).val z = f.val z - g.val z := rfl
-@[simp] private theorem sub_d : (f-g).slope i z = f.slope i z - g.slope i z := rfl
-@[simp] private theorem mul_v : (f*g).val z = f.val z * g.val z := rfl
-@[simp] private theorem mul_d : (f*g).slope i z = f.slope i z * g.val z + f.val z * g.slope i z := rfl
-@[simp] private theorem neg_v : (-f).val z = -f.val z := rfl
-@[simp] private theorem neg_d : (-f).slope i z = -f.slope i z := rfl
-
-/-- Square of the radius plus the squared rotation parameter. -/
-def B : Jet M a Q := coord R₁ * coord R₁ + C (a^2)
-
-/-- Squared sine in the cosine chart. -/
-def Y : Jet M a Q := C 1 - coord U₂ * coord U₂
-
-/-- The volume factor Σ. -/
-def S : Jet M a Q := coord R₁ * coord R₁ + C (a^2) * (coord U₂ * coord U₂)
-
-/-- The horizon polynomial Δ. -/
-def D : Jet M a Q := B - C (2*M) * coord R₁ + C (Q^2)
-
-/-- Inverse of Σ. -/
-def s : Jet M a Q := recip S fun hx => by simpa [S, C, coord, ← pow_two, weight, sigma] using hx.1
-/-- Inverse of Δ. -/
-def d : Jet M a Q := recip D fun hx => by simpa [D, B, C, coord, ← pow_two, delta] using hx.2.1
-/-- Inverse of 1−u². -/
-def y : Jet M a Q := recip Y fun hx => by simpa [Y, C, coord, ← pow_two] using hx.2.2
-
-@[simp] private theorem Sv : (S : Jet M a Q).val z = weight a z := by
-  simp [S, C, coord, weight, sigma, pow_two]
-@[simp] private theorem Dv : (D : Jet M a Q).val z = delta M a Q (z R₁) := by
-  simp [D, B, C, coord, delta, pow_two]
-@[simp] private theorem Yv : (Y : Jet M a Q).val z = 1 - z U₂ ^ 2 := by
-  simp [Y, C, coord, pow_two]
-@[simp] private theorem Bv : (B : Jet M a Q).val z = z R₁ ^ 2 + a^2 := by
-  simp [B, C, coord, pow_two]
-
-@[simp] private theorem sd : (s : Jet M a Q).slope i z =
-    -(S : Jet M a Q).slope i z * (weight a z)⁻¹ * (weight a z)⁻¹ := by simp [s, recip]
-@[simp] private theorem dd : (d : Jet M a Q).slope i z =
-    -(D : Jet M a Q).slope i z * (delta M a Q (z R₁))⁻¹ * (delta M a Q (z R₁))⁻¹ := by simp [d, recip]
-@[simp] private theorem yd : (y : Jet M a Q).slope i z =
-    -(Y : Jet M a Q).slope i z * (1 - z U₂ ^ 2)⁻¹ * (1 - z U₂ ^ 2)⁻¹ := by simp [y, recip]
-
-@[simp] private theorem sv : (s : Jet M a Q).val z = (weight a z)⁻¹ := by simp [s, recip]
-@[simp] private theorem dv : (d : Jet M a Q).val z = (delta M a Q (z R₁))⁻¹ := by simp [d, recip]
-@[simp] private theorem yv : (y : Jet M a Q).val z = (1 - z U₂ ^ 2)⁻¹ := by simp [y, recip]
-
-@[simp] private theorem Bd : (B : Jet M a Q).slope i z =
-    (if i = R₁ then 2 * z R₁ else 0) := by
-  by_cases h : i = R₁ <;> simp [B, C, coord, h, two_mul]
-@[simp] private theorem Dd : (D : Jet M a Q).slope i z =
-    (if i = R₁ then 2 * (z R₁ - M) else 0) := by
-  by_cases h : i = R₁ <;> simp [D, C, coord, h, mul_sub]
-@[simp] private theorem Yd : (Y : Jet M a Q).slope i z =
-    (if i = U₂ then -(2 * z U₂) else 0) := by
-  by_cases h : i = U₂ <;> simp [Y, C, coord, h, two_mul]
-@[simp] private theorem Sd : (S : Jet M a Q).slope i z =
-    (if i = R₁ then 2 * z R₁ else if i = U₂ then 2 * a^2 * z U₂ else 0) := by
-  fin_cases i <;> simp [S, C, coord] <;> ring
-
-end Jet
 
 open Jet
 

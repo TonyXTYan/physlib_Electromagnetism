@@ -121,12 +121,14 @@ theorem profile_norm (Q : ℝ) (h : weight a x ≠ 0) :
 
 -- The explicitly mixed tensor is not symmetric in the coordinate basis.
 -- Both off-diagonal entries matter when lowering the first index.
-private def shape (a B Y : ℝ) (i j : Idx) :=
+/-- Common shape of the mixed stress density for the electric and magnetic profiles. -/
+def shape (a B Y : ℝ) (i j : Idx) :=
   if i = T₀ then if j = T₀ then -(B+a^2*Y) else if j = P₃ then 2*a*B*Y else 0
   else if i = P₃ then if j = T₀ then -2*a else if j = P₃ then B+a^2*Y else 0
   else if i = R₁ ∧ j = R₁ then -(B-a^2*Y) else if i = U₂ ∧ j = U₂ then B-a^2*Y else 0
 
-private theorem mixed_profile (a B Y f b : ℝ) (i j : Idx) :
+/-- The mixed stress density of the aligned two-form is independent of Δ. -/
+theorem mixed_profile (a B Y f b : ℝ) (i j : Idx) :
     2 * Curved.mixed (Rotating.mixed (-B*f) (-a*Y*b) (-a*f) (-b))
       (Rotating.mixed f (a*b) (-a*Y*f) (-B*b)) i j = (f^2+b^2) * shape a B Y i j := by
   simp only [Curved.mixed, sum_chart]
@@ -153,21 +155,26 @@ private theorem lower_mixed (hx : regular M a Q x) (i j : Idx) :
   exact lower_profile (weight a x) (delta M a Q (x R₁)) (1-x U₂^2) (x R₁^2+a^2) a Q
     hx.1 hx.2.1 hx.2.2 (by unfold weight sigma; ring) i j
 
-private theorem lower_stress (hx : regular M a Q x) (F : Tensor) (i j : Idx) :
-    (∑ k, metric M a Q x i k * (2 * Curved.mixed
-      (fun m n => weight a x * raise (inverse M a Q x) F m n) F k j)) =
-    weight a x * (8 * Real.pi * stress (metric M a Q x) (inverse M a Q x) F i j) := by
-  let T := stress (metric M a Q x) (inverse M a Q x) F
-  have h : (∑ k, metric M a Q x i k * ∑ l, inverse M a Q x k l * T l j) = T i j := by
+/-- Lowering the mixed stress density recovers the covariant source
+for any symmetric inverse metric with both contraction identities. -/
+theorem lower_mixed_stress (w : ℝ) (g gi F : Tensor)
+    (hs : ∀ i j, gi i j = gi j i)
+    (hgi : ∀ i j, (∑ k, g i k * gi k j) = if i = j then 1 else 0)
+    (hig : ∀ i j, (∑ k, gi i k * g k j) = if i = j then 1 else 0) (i j : Idx) :
+    (∑ k, g i k * (2 * Curved.mixed
+      (fun m n => w * raise gi F m n) F k j)) =
+    w * (8 * Real.pi * stress g gi F i j) := by
+  let T := stress g gi F
+  have h : (∑ k, g i k * ∑ l, gi k l * T l j) = T i j := by
     simp only [Finset.mul_sum, ← mul_assoc]
     rw [Finset.sum_comm]
-    simp_rw [← Finset.sum_mul, inverse_metric hx]
+    simp_rw [← Finset.sum_mul, hgi]
     simp
-  simp_rw [fun k => mixed_stress (weight a x) (metric M a Q x) (inverse M a Q x) F k j
-    (inverse_symm M a Q x) (metric_inverse hx)]
+  simp_rw [fun k => mixed_stress w g gi F k j
+    hs hig]
   calc
-    _ = weight a x * (8 * Real.pi *
-        (∑ k, metric M a Q x i k * ∑ l, inverse M a Q x k l * T l j)) := by
+    _ = w * (8 * Real.pi *
+        (∑ k, g i k * ∑ l, gi k l * T l j)) := by
       conv_rhs => rw [Finset.mul_sum, Finset.mul_sum]
       exact Finset.sum_congr rfl fun k _ => by dsimp [T]; ring
     _ = _ := by rw [h]
@@ -179,7 +186,7 @@ theorem stress_eq (hx : regular M a Q x) (i j : Idx) :
     8 * Real.pi * stress (metric M a Q x) (inverse M a Q x) (field (potential a Q) x) i j =
       ricciTarget M a Q x i j := by
   apply mul_left_cancel₀ hx.1
-  rw [← lower_stress hx]
+  rw [← lower_mixed_stress _ _ _ _ (inverse_symm M a Q x) (inverse_metric hx) (metric_inverse hx)]
   exact lower_mixed hx i j
 
 /-- Vanishing scalar curvature required by this electromagnetic source. -/

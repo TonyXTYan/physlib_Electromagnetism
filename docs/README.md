@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-420 theorems and 273 definitions (with structures and instances) in
-79 files.
+624 theorems and 382 definitions (with structures and instances) in
+105 files.
 
 **How to find something**
 
@@ -38,22 +38,36 @@ they are out of date.
 - [Stationarity of the covariant Maxwell action](PhyslibElectromagnetism/Curved/Action.md): `PhyslibElectromagnetism.Curved.Action`, 2 theorems, 3 definitions
 - [Compact connection variations](PhyslibElectromagnetism/Curved/ActionRegularity.md): `PhyslibElectromagnetism.Curved.ActionRegularity`, 6 theorems, 2 definitions
 - [Adiabatic evolution of a gamma-law ideal magnetofluid](PhyslibElectromagnetism/Curved/Adiabatic.md): `PhyslibElectromagnetism.Curved.Adiabatic`, 4 theorems, 2 definitions
+- [Coordinate and gauge primitives on the overlap](PhyslibElectromagnetism/Curved/AdvancedCoordinates.md): `PhyslibElectromagnetism.Curved.AdvancedCoordinates`, 8 theorems, 4 definitions
 - [Axisymmetric magnetic multipoles](PhyslibElectromagnetism/Curved/Angular.md): `PhyslibElectromagnetism.Curved.Angular`, 10 theorems, 7 definitions
 - [Stress, energy and momentum balance](PhyslibElectromagnetism/Curved/Balance.md): `PhyslibElectromagnetism.Curved.Balance`, 5 theorems, 2 definitions
 - [Maxwell fields in a coordinate chart](PhyslibElectromagnetism/Curved/Basic.md): `PhyslibElectromagnetism.Curved.Basic`, 2 theorems, 11 definitions
+- [Asymptotic data for every Schwarzschild electromagnetic solution](PhyslibElectromagnetism/Curved/BoundaryData.md): `PhyslibElectromagnetism.Curved.BoundaryData`, 15 theorems, 7 definitions
 - [A charged test particle from the minimally coupled Lagrangian](PhyslibElectromagnetism/Curved/Charged.md): `PhyslibElectromagnetism.Curved.Charged`, 9 theorems, 11 definitions
+- [First derivatives in the cosine chart](PhyslibElectromagnetism/Curved/ChartJet.md): `PhyslibElectromagnetism.Curved.ChartJet`, 24 theorems, 16 definitions
 - [Differentiating an action on a compact test region](PhyslibElectromagnetism/Curved/CompactVariation.md): `PhyslibElectromagnetism.Curved.CompactVariation`, 12 theorems, 1 definition
-- [Kerr–Newman connection in the cosine chart](PhyslibElectromagnetism/Curved/Connection.md): `PhyslibElectromagnetism.Curved.Connection`, 7 theorems, 18 definitions
+- [Kerr–Newman connection in the cosine chart](PhyslibElectromagnetism/Curved/Connection.md): `PhyslibElectromagnetism.Curved.Connection`, 7 theorems, 2 definitions
+- [Palatini variation at an arbitrary affine connection](PhyslibElectromagnetism/Curved/ConnectionAction.md): `PhyslibElectromagnetism.Curved.ConnectionAction`, 7 theorems, 5 definitions
 - [Einstein–Maxwell stationarity for compact tests](PhyslibElectromagnetism/Curved/CoupledAction.md): `PhyslibElectromagnetism.Curved.CoupledAction`, 4 theorems, 3 definitions
 - [Local exchange of energy and momentum on a curved chart](PhyslibElectromagnetism/Curved/Coupling.md): `PhyslibElectromagnetism.Curved.Coupling`, 3 theorems, 4 definitions
 - [Hodge dual and the sourced Maxwell equation](PhyslibElectromagnetism/Curved/Dual.md): `PhyslibElectromagnetism.Curved.Dual`, 2 theorems, 3 definitions
 - [First variation of Einstein–Hilbert gravity with a Maxwell field](PhyslibElectromagnetism/Curved/EinsteinHilbert.md): `PhyslibElectromagnetism.Curved.EinsteinHilbert`, 3 theorems, 7 definitions
 - [Reissner–Nordström solves Einstein–Maxwell](PhyslibElectromagnetism/Curved/EinsteinMaxwell.md): `PhyslibElectromagnetism.Curved.EinsteinMaxwell`, 5 theorems, 1 definition
 - [Maxwell evolution on spatial slices](PhyslibElectromagnetism/Curved/Evolution.md): `PhyslibElectromagnetism.Curved.Evolution`, 13 theorems, 11 definitions
+- [Finite part of a retarded world-tube flux](PhyslibElectromagnetism/Curved/FinitePart.md): `PhyslibElectromagnetism.Curved.FinitePart`, 7 theorems, 2 definitions
 - [Ideal magnetofluid stress and energy exchange](PhyslibElectromagnetism/Curved/Fluid.md): `PhyslibElectromagnetism.Curved.Fluid`, 3 theorems, 5 definitions
 - [Geometric optics from the vacuum Maxwell residual](PhyslibElectromagnetism/Curved/GeometricOptics.md): `PhyslibElectromagnetism.Curved.GeometricOptics`, 10 theorems, 21 definitions
+- [Real harmonic electromagnetic fields on the Schwarzschild exterior](PhyslibElectromagnetism/Curved/HarmonicWave.md): `PhyslibElectromagnetism.Curved.HarmonicWave`, 2 theorems, 1 definition
 - [Metric variation of the field action](PhyslibElectromagnetism/Curved/Hilbert.md): `PhyslibElectromagnetism.Curved.Hilbert`, 1 theorem, 3 definitions
-- [Kerr–Newman solves Einstein–Maxwell](PhyslibElectromagnetism/Curved/KerrNewman.md): `PhyslibElectromagnetism.Curved.KerrNewman`, 9 theorems, 0 definitions
+- [Kerr–Newman electrovacuum across the horizons](PhyslibElectromagnetism/Curved/Horizon.md): `PhyslibElectromagnetism.Curved.Horizon`, 10 theorems, 0 definitions
+- [Kerr–Newman horizon geometry and the first law](PhyslibElectromagnetism/Curved/HorizonGeometry.md): `PhyslibElectromagnetism.Curved.HorizonGeometry`, 6 theorems, 2 definitions
+- [A chart through the Kerr–Newman horizons](PhyslibElectromagnetism/Curved/Ingoing.md): `PhyslibElectromagnetism.Curved.Ingoing`, 9 theorems, 6 definitions
+- [Ricci and Einstein tensors through the Kerr–Newman horizons](PhyslibElectromagnetism/Curved/IngoingConnection.md): `PhyslibElectromagnetism.Curved.IngoingConnection`, 3 theorems, 0 definitions
+- [Kerr–Newman connection in the advanced chart](PhyslibElectromagnetism/Curved/IngoingGamma.md): `PhyslibElectromagnetism.Curved.IngoingGamma`, 3 theorems, 2 definitions
+- [Electromagnetic source in advanced coordinates](PhyslibElectromagnetism/Curved/IngoingStress.md): `PhyslibElectromagnetism.Curved.IngoingStress`, 3 theorems, 0 definitions
+- [Regular Schwarzschild scattering equations on a compact interval](PhyslibElectromagnetism/Curved/Interaction.md): `PhyslibElectromagnetism.Curved.Interaction`, 3 theorems, 9 definitions
+- [Kerr–Newman solves Einstein–Maxwell](PhyslibElectromagnetism/Curved/KerrNewman.md): `PhyslibElectromagnetism.Curved.KerrNewman`, 10 theorems, 0 definitions
+- [Perpendicular relativistic magnetofluid shocks](PhyslibElectromagnetism/Curved/MagneticShock.md): `PhyslibElectromagnetism.Curved.MagneticShock`, 8 theorems, 14 definitions
 - [Energy and Euler equations for an ideal magnetofluid on a curved chart](PhyslibElectromagnetism/Curved/Magnetofluid.md): `PhyslibElectromagnetism.Curved.Magnetofluid`, 8 theorems, 7 definitions
 - [Metric formulation of the coupled variation](PhyslibElectromagnetism/Curved/MetricAction.md): `PhyslibElectromagnetism.Curved.MetricAction`, 2 theorems, 0 definitions
 - [Variation and compatibility of the metric density](PhyslibElectromagnetism/Curved/MetricDensity.md): `PhyslibElectromagnetism.Curved.MetricDensity`, 13 theorems, 3 definitions
@@ -62,17 +76,29 @@ they are out of date.
 - [Axial electromagnetic waves of every positive degree](PhyslibElectromagnetism/Curved/Multipole.md): `PhyslibElectromagnetism.Curved.Multipole`, 10 theorems, 4 definitions
 - [Weighted staggered evolution on static diagonal metrics](PhyslibElectromagnetism/Curved/Numerics.md): `PhyslibElectromagnetism.Curved.Numerics`, 14 theorems, 12 definitions
 - [Charged test particles in Kerr–Newman](PhyslibElectromagnetism/Curved/Orbits.md): `PhyslibElectromagnetism.Curved.Orbits`, 5 theorems, 6 definitions
+- [Overlap and null generators of the advanced Kerr–Newman chart](PhyslibElectromagnetism/Curved/Overlap.md): `PhyslibElectromagnetism.Curved.Overlap`, 7 theorems, 4 definitions
 - [Ricci variation at the Levi-Civita connection](PhyslibElectromagnetism/Curved/Palatini.md): `PhyslibElectromagnetism.Curved.Palatini`, 4 theorems, 4 definitions
 - [Force-free fields and ideal induction](PhyslibElectromagnetism/Curved/Plasma.md): `PhyslibElectromagnetism.Curved.Plasma`, 9 theorems, 6 definitions
+- [Algebraic kernel of the Palatini connection variation](PhyslibElectromagnetism/Curved/Projective.md): `PhyslibElectromagnetism.Curved.Projective`, 5 theorems, 4 definitions
+- [The projective freedom of Einstein–Maxwell gravity](PhyslibElectromagnetism/Curved/ProjectiveAction.md): `PhyslibElectromagnetism.Curved.ProjectiveAction`, 13 theorems, 5 definitions
 - [A Coulomb field on a curved spherical chart](PhyslibElectromagnetism/Curved/Radial.md): `PhyslibElectromagnetism.Curved.Radial`, 6 theorems, 3 definitions
+- [Global propagation across a compact radial interval](PhyslibElectromagnetism/Curved/RadialFlow.md): `PhyslibElectromagnetism.Curved.RadialFlow`, 1 theorem, 0 definitions
 - [Radiation and the local Lorentz–Abraham–Dirac balance](PhyslibElectromagnetism/Curved/RadiationReaction.md): `PhyslibElectromagnetism.Curved.RadiationReaction`, 14 theorems, 11 definitions
+- [Recovering electromagnetic modes from compact trajectories](PhyslibElectromagnetism/Curved/Reconstruction.md): `PhyslibElectromagnetism.Curved.Reconstruction`, 10 theorems, 3 definitions
 - [Retarded point-charge field from the Liénard–Wiechert potential](PhyslibElectromagnetism/Curved/Retarded.md): `PhyslibElectromagnetism.Curved.Retarded`, 8 theorems, 5 definitions
 - [Source-free Maxwell equations on a rotating charged background](PhyslibElectromagnetism/Curved/Rotating.md): `PhyslibElectromagnetism.Curved.Rotating`, 6 theorems, 13 definitions
-- [Kerr–Newman electromagnetic stress in the cosine chart](PhyslibElectromagnetism/Curved/RotatingStress.md): `PhyslibElectromagnetism.Curved.RotatingStress`, 8 theorems, 2 definitions
+- [Kerr–Newman electromagnetic stress in the cosine chart](PhyslibElectromagnetism/Curved/RotatingStress.md): `PhyslibElectromagnetism.Curved.RotatingStress`, 10 theorems, 3 definitions
+- [Rectilinear motion under the finite retarded recoil](PhyslibElectromagnetism/Curved/Runaway.md): `PhyslibElectromagnetism.Curved.Runaway`, 11 theorems, 10 definitions
 - [Electromagnetic dipole waves on a static spherical chart](PhyslibElectromagnetism/Curved/Scattering.md): `PhyslibElectromagnetism.Curved.Scattering`, 10 theorems, 9 definitions
+- [Two-sided Schwarzschild electromagnetic scattering matrix](PhyslibElectromagnetism/Curved/ScatteringMatrix.md): `PhyslibElectromagnetism.Curved.ScatteringMatrix`, 8 theorems, 11 definitions
+- [Scattering states and uniqueness for two incident electromagnetic waves](PhyslibElectromagnetism/Curved/ScatteringState.md): `PhyslibElectromagnetism.Curved.ScatteringState`, 10 theorems, 2 definitions
+- [Schwarzschild scattering as a Maxwell boundary-value problem](PhyslibElectromagnetism/Curved/SchwarzschildWaves.md): `PhyslibElectromagnetism.Curved.SchwarzschildWaves`, 7 theorems, 0 definitions
+- [Weak balance at a planar discontinuity](PhyslibElectromagnetism/Curved/Shock.md): `PhyslibElectromagnetism.Curved.Shock`, 3 theorems, 6 definitions
+- [A family of compressive magnetised shocks](PhyslibElectromagnetism/Curved/ShockFamily.md): `PhyslibElectromagnetism.Curved.ShockFamily`, 6 theorems, 3 definitions
 - [The variational source of Reissner–Nordström curvature](PhyslibElectromagnetism/Curved/Source.md): `PhyslibElectromagnetism.Curved.Source`, 2 theorems, 0 definitions
 - [Exterior calculus and the first variation of Maxwell's Lagrangian](PhyslibElectromagnetism/Curved/Variation.md): `PhyslibElectromagnetism.Curved.Variation`, 3 theorems, 2 definitions
 - [Scattering powers from interior Maxwell data](PhyslibElectromagnetism/Curved/WaveLimits.md): `PhyslibElectromagnetism.Curved.WaveLimits`, 6 theorems, 2 definitions
+- [Maxwell stress on a tube of fixed retarded distance](PhyslibElectromagnetism/Curved/WorldTube.md): `PhyslibElectromagnetism.Curved.WorldTube`, 12 theorems, 8 definitions
 
 `Discrete/`
 

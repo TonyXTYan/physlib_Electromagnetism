@@ -77,7 +77,8 @@ theorem chart_volume (hx : regular M a Q x) : Gravity.weight (chart M a Q) x = w
   rw [he, (volume hx).1, neg_div, neg_neg, one_div, Real.sqrt_inv,
     Real.sqrt_sq (volume hx).2.le, inv_inv]
 
-private theorem smooth_flux (hx : regular M a Q x) (i j : Idx) :
+/-- First-order regularity of the electromagnetic density on the cosine chart. -/
+theorem smooth_flux (hx : regular M a Q x) (i j : Idx) :
     ContDiffAt ℝ 1 (fun z => flux (weight a) (inverse M a Q) (field (potential a Q)) z i j) x := by
   have hr := contDiffAt_coord R₁ 1 x
   have hu := contDiffAt_coord U₂ 1 x

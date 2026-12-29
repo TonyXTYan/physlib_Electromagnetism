@@ -41,6 +41,28 @@ Hypotheses:
 
 - `hx : PhyslibElectromagnetism.Curved.Rotating.regular M a Q x`
 
+### `PhyslibElectromagnetism.Curved.Rotating.smooth_flux`
+
+First-order regularity of the electromagnetic density on the cosine chart.
+
+```lean
+theorem PhyslibElectromagnetism.Curved.Rotating.smooth_flux {M a Q : ℝ} {x : SpaceTime}
+  (hx : PhyslibElectromagnetism.Curved.Rotating.regular M a Q x)
+  (i j : PhyslibElectromagnetism.Curved.Idx) :
+  ContDiffAt ℝ 1
+    (fun z =>
+      PhyslibElectromagnetism.Curved.flux (PhyslibElectromagnetism.Curved.Rotating.weight a)
+        (PhyslibElectromagnetism.Curved.Rotating.inverse M a Q)
+        (PhyslibElectromagnetism.Curved.field
+          (PhyslibElectromagnetism.Curved.Rotating.potential a Q))
+        z i j)
+    x
+```
+
+Hypotheses:
+
+- `hx : PhyslibElectromagnetism.Curved.Rotating.regular M a Q x`
+
 ### `PhyslibElectromagnetism.Curved.Rotating.stationary_potential`
 
 Stationarity for arbitrary compactly supported smooth component tests
