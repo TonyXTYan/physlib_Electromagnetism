@@ -68,10 +68,24 @@ equations. They give no numerical integration or roundoff guarantee.
 
 ### Starting assumptions for the optical models
 
-These proof chains distinguish constitutive physics, boundary conditions
-and measurement from consequences of the equations. All three use exact
-arithmetic. The [EMKit optical bench](https://github.com/TonyXTYan/EMKit/pull/25)
-checks the conventions numerically.
+The [EMKit optical bench](https://github.com/TonyXTYan/EMKit/pull/25)
+checks the conventions numerically. The following results use exact arithmetic.
+
+**Three-dimensional fields and interfaces.**
+[Maxwell3D](docs/PhyslibElectromagnetism/Optics/Maxwell3D.md) uses Physlib's
+spatial divergence and curl. In vacuum, smooth four-potential extremality
+with smooth prescribed current gives both sourced Gauss laws, both curl
+laws and local energy balance with source work. The optical reduction
+assumes vanishing local sources. In material regions the positive scalar
+permittivity and permeability are constitutive inputs.
+
+For real fields with time convention exp(−iωt), ω ≠ 0, differentiability
+and translation symmetry parallel to the faces, both polarisations are
+transverse and obey the slab equations. The integral curl laws on shrinking
+loops give the jump from the sheet contribution. With continuous one-sided
+extensions and no sheets, tangential E and H match. Combining these results
+with the incident and outgoing characteristics gives Airy reflection.
+A smooth vacuum potential alone would give no law across a material jump.
 
 **A lossless slab.** [MaxwellSlab](docs/PhyslibElectromagnetism/Optics/MaxwellSlab.md)
 starts from a one-dimensional harmonic field in a linear homogeneous
@@ -92,9 +106,29 @@ unit incident field, no wave incident from the right and no sheet sources.
    the power law. `existence` constructs a solution for arbitrary positive
    material parameters, including nonzero index contrast.
 
-This does not derive arbitrary mirror reflectivities from coatings,
-the paraxial approximation from Maxwell theory or a scattering solution
-for a finite aperture.
+**Paraxial propagation.**
+[Paraxial](docs/PhyslibElectromagnetism/Optics/Paraxial.md) takes
+local plane-wave derivatives for arbitrary propagation directions.
+The 3D laws force the dispersion relation at a nonzero electric quadrature.
+[PlaneWave](docs/PhyslibElectromagnetism/Optics/PlaneWave.md) constructs a
+family of oblique waves satisfying all four equations everywhere. With
+unit material coefficients, K = (3,0,4) and ω = 5 give a concrete example.
+
+For forward modes with squared transverse wave number p and bulk wave
+number k > 0, the complex phase factor at L metres differs from that
+using k − p/(2k) by at most Lp²/(2k³). For p ≤ P on every occupied
+propagating bin, Parseval bounds the sampled error norm by LP²/(2k³)
+times the input norm. The estimate excludes evanescent tails and sampling error.
+
+[Gaussian](docs/PhyslibElectromagnetism/Optics/Gaussian.md) factors the
+forward carrier out of the scalar Helmholtz residual. Dropping the second
+axial derivative leaves Δ⊥u + 2ik ∂zu = 0. For a transverse Laplacian
+eigenvalue −p, this equation gives the approximate phase factor above.
+The circular Gaussian with complex width b + iz solves the envelope
+equation for Rayleigh range b > 0, with 1/e² intensity radius squared
+2(b²+z²)/(kb). Its reciprocal beam parameter obeys the free-space ABCD
+map used by the QMKit cavity. A continuous Gaussian has no strict
+spectral cutoff. The finite-band estimate applies after band limiting.
 
 **Interference.** [Coherence](docs/PhyslibElectromagnetism/Optics/Coherence.md)
 uses linear superposition and square-law detection in a complex inner
@@ -106,8 +140,37 @@ normalisation from energy conservation. `contrast_bounds` and
 `from_fields` recover the scalar port equations from field overlap,
 including the phase offset and zero cross term for orthogonal fields.
 A dark port caused by destructive interference differs from absence of
-both inputs, where normalised fringe visibility is undefined. Detector
-conversion to current, shot noise and electronic response remain external.
+both inputs, where normalised fringe visibility is undefined.
+
+**Quantum detection.** [Detection](docs/PhyslibElectromagnetism/Optics/Detection.md)
+assumes number-basis ladder elements, the Born rule and a resonant
+single-mode Jaynes–Cummings Hamiltonian. Its infinite system splits into
+doublets and a dark vacuum state. The normalised annihilation eigenstate
+has photon number mean and variance |α|². For linear filtering at a
+balanced port, both equal the fringe power times ηT/(ℏω) for efficiency η
+and gate duration T. A binary atomic probe has a separate short-time
+law. Its absorption and emission probabilities divided by t² tend to
+g²|α|² and g²(|α|²+1), respectively, with a quartic error bound on the
+probabilities. The vacuum term describes single-mode emission. Irreversible
+decay into a continuum and electronic response remain outside this model.
+
+**Microscopic coupling.**
+[DipoleDrive](docs/PhyslibElectromagnetism/Optics/DipoleDrive.md) couples a
+stationary test atom to a prescribed planar Maxwell field. A time origin
+with zero sine projection gives b = d·E₀/(2ℏ) from the tangential field.
+[Microscopic](docs/PhyslibElectromagnetism/Optics/Microscopic.md) starts
+from the lab-frame Schrödinger equation. For a closed resonant pair,
+initially excited, with constant drive amplitude and ω > 0, the excitation
+probability at T seconds differs from cos²(bT) by at most
+(4|b| + 6b²T)/ω. A phase choice relates the rotating equations to a
+Jaynes–Cummings doublet at b = g√N. This comparison does not quantise
+the prescribed field.
+
+For the open system, one rotation and three fresh two-state environments
+give a trace-preserving step for exposures ut, dt and ht/2 in [0,4].
+Its derivative at zero is the resonant generator below. The bath rates
+and reset assumption are inputs. The result concerns the infinitesimal
+generator and leaves finite-time convergence of repeated steps open.
 
 **Resonant gain.** [Medium](docs/PhyslibElectromagnetism/Optics/Medium.md)
 takes a rotating-wave, Markovian two-level generator and a single
@@ -127,13 +190,34 @@ restricts the drive and coherence to the resonant real sector.
    |ABgE P′/Γ|. `stationary` removes them at equilibrium. `bright_example`
    checks a nonzero physical steady state, with r = 3 and s = 2.
 4. With F = gED and |F′| ≤ M, `tracking` bounds |P′(T)| by
-   exp(−ΓT)|P′(0)| + (1−exp(−ΓT))M/Γ. This is a local model residual
-   estimate. It requires control of the drive and does not bound the
-   accumulated error in the field and inversion.
+   exp(−ΓT)|P′(0)| + (1−exp(−ΓT))M/Γ.
 
-The atom–bath coupling rates, single-mode field equation and rotating-wave
-approximation are inputs. Multimode spatial saturation, spontaneous
-injection into the cavity and stochastic emission require further models.
+**Trajectory error.** [Elimination](docs/PhyslibElectromagnetism/Optics/Elimination.md)
+compares X = (BD, JE²) with a class-B solution Y on [0,T].
+The proof assumes differentiable solutions on that interval, the
+single-mode field equation and nonnegative initial components of Y.
+For physical initial data, nonnegative rates and pump, u+d > 0 and l > 0,
+`trajectory` derives the drive and state bounds from the parameters,
+initial values and U = max(|E(0)|, |k|/l). The proof adds the remaining
+area of the fast transient to the distance before applying Grönwall.
+
+With a = u+d, b = 2l, |ABgE| ≤ C and R bounding |X₁| and |Y₂|, the
+sup norm error through T is at most
+
+    (‖X(0)−Y(0)‖ + (a+b)C(MT + |F(0)−ΓP(0)|)/Γ²) exp((a+b)(1+2R)T).
+
+`fast_limit` proves uniform convergence on fixed finite intervals for
+matched slow data, fixed slow rates and pump, uniform C and R, and bounded
+F′/Γ and F(0)/Γ − P(0). These scaling conditions matter when varying the
+microscopic rates. The result allows an initial polarisation transient.
+
+**Reuse.** The proof of the rotating-wave bound adapts the oscillatory
+correction in [BraggLadder](https://github.com/TonyXTYan/physlib_QuantumMechanics/blob/0a8ab3b255aa80e5a903c537ac2361b8b567e0e2/PhyslibQuantumMechanics/Dynamics/BraggLadder.lean).
+The photon calculation adapts [QMKit's doublet](https://github.com/TonyXTYan/QMKit/blob/adba4ab1d2e9a4741fa63ff2a57715703d11b267/lean/QMKitChecks/Cavity.lean)
+and uses the independent-loss convention of [DetectorEfficiency](https://github.com/TonyXTYan/physlib_QuantumOptics/blob/c905fd1873f514270a8358690cbd97b1ae4a8771/PhyslibQuantumOptics/LinearOptics/DetectorEfficiency.lean).
+As in [QMKit's Sturm comparison](https://github.com/TonyXTYan/QMKit/blob/adba4ab1d2e9a4741fa63ff2a57715703d11b267/lean/QMKitChecks/Sturm.lean),
+Mathlib supplies Grönwall. The sibling projects have separate Lake roots.
+The existing [MIT notice](LICENSE-QMKit) covers the QMKit adaptations.
 
 ### Three-dimensional fields
 

@@ -49,3 +49,11 @@ import PhyslibElectromagnetism.Optics.Laser
 import PhyslibElectromagnetism.Optics.MaxwellSlab
 import PhyslibElectromagnetism.Optics.Coherence
 import PhyslibElectromagnetism.Optics.Medium
+import PhyslibElectromagnetism.Optics.Maxwell3D
+import PhyslibElectromagnetism.Optics.Paraxial
+import PhyslibElectromagnetism.Optics.PlaneWave
+import PhyslibElectromagnetism.Optics.Gaussian
+import PhyslibElectromagnetism.Optics.Microscopic
+import PhyslibElectromagnetism.Optics.Elimination
+import PhyslibElectromagnetism.Optics.Detection
+import PhyslibElectromagnetism.Optics.DipoleDrive

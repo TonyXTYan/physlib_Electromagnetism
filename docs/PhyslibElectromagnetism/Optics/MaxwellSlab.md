@@ -23,6 +23,21 @@ def curls (E H : ℝ → ℂ) (ε μ ω L : ℝ) : Prop :=
   ∀ z ∈ Icc 0 L, HasDerivAt E (I*ω*μ*H z) z ∧ HasDerivAt H (I*ω*ε*E z) z
 ```
 
+### `PhyslibElectromagnetism.MaxwellSlab.transport`
+
+A differentiable mode with constant complex logarithmic growth rate q
+per metre propagates by the exponential multiplier, including zero field.
+
+```lean
+theorem PhyslibElectromagnetism.MaxwellSlab.transport (f : ℝ → ℂ) (q : ℂ) (L : ℝ) (hl : 0 ≤ L)
+  (h : ∀ z ∈ Set.Icc 0 L, HasDerivAt f (q * f z) z) : f L = Complex.exp (q * ↑L) * f 0
+```
+
+Hypotheses:
+
+- `hl : 0 ≤ L`
+- `h : ∀ z ∈ Set.Icc 0 L, HasDerivAt f (q * f z) z`
+
 ### `PhyslibElectromagnetism.MaxwellSlab.propagate`
 
 The curl equations force forward and backward transport of H ± YE.

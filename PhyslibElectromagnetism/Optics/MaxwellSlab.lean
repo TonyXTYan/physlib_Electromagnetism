@@ -29,7 +29,9 @@ with constant absolute permittivity and permeability in SI. -/
 def curls (E H : ℝ → ℂ) (ε μ ω L : ℝ) : Prop :=
   ∀ z ∈ Icc 0 L, HasDerivAt E (I*ω*μ*H z) z ∧ HasDerivAt H (I*ω*ε*E z) z
 
-private theorem transport (f : ℝ → ℂ) (q : ℂ) (L : ℝ) (hl : 0 ≤ L)
+/-- A differentiable mode with constant complex logarithmic growth rate q
+per metre propagates by the exponential multiplier, including zero field. -/
+theorem transport (f : ℝ → ℂ) (q : ℂ) (L : ℝ) (hl : 0 ≤ L)
     (h : ∀ z ∈ Icc 0 L, HasDerivAt f (q*f z) z) :
     f L = exp (q*L)*f 0 := by
   let g (z : ℝ) := exp (q*(L-z : ℝ))*f z
