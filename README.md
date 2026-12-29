@@ -11,6 +11,7 @@ as the other `physlib_*` libraries.
 | --- | --- |
 | Check the exact statement of a theorem | [Module index](docs/README.md) · [searchable declaration list](docs/declarations.tsv) · [root imports](PhyslibElectromagnetism.lean) |
 | Follow a calculation from geometry to a detector | [Three-dimensional fields](#three-dimensional-fields) · [periodic waves](#metamaterials-and-periodic-waves) · [complex amplitudes](#complex-waves) |
+| Trace the Einstein–Maxwell proof | [Electromagnetism in curved spacetime](#electromagnetism-in-curved-spacetime) |
 | Find a material or propagation law | [Field models](#six-field-and-material-models) · [nonlinear optics and magnetism](#nonlinear-optics-dielectrics-and-magnetism) |
 | Check conservation, units or signs | [Local laws](#what-this-library-proves) · [box flux](#flux-through-a-box) · [vacuum impedance](#vacuum-impedance) |
 | Connect a point charge or current to an external proof | [Electrostatics](#electrostatics) · [charge conservation](#charge-conservation) · [proof catalogue](interop/README.md) |
@@ -31,7 +32,7 @@ links the six pull requests.
 ## What this library proves
 
 The [generated reference](docs/README.md) lists the hypotheses and conclusions of each
-theorem. The examples below use right-handed Cartesian axes and SI units.
+theorem. The examples in the first table use right-handed Cartesian axes and SI units.
 For phasors take the real part with exp(+iωt), except for the optical envelopes below.
 
 | Topic | Result and assumptions |
@@ -48,6 +49,38 @@ For example, a uniform E(t) = E₀ + t v, constant H and J = −ε v realise the
 local curl equations. The energy balance is pointwise. It makes no assertion about
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
+
+### Electromagnetism in curved spacetime
+
+Start with [the Reissner–Nordström theorem](docs/PhyslibElectromagnetism/Curved/EinsteinMaxwell.md).
+For any mass M and charge Q, the potential A = −Q/r dt and the spherical metric
+with f = 1 − 2M/r + Q²/r² solve **both Maxwell equations and every component of
+Einstein's equation**. The proof also allows a cosmological constant Λ,
+replacing f by f − Λr²/3 and adding Λg to the Einstein tensor. The chart
+requires r ≠ 0, f ≠ 0 and sin θ ≠ 0. For example r = 4M, θ = π/2 is regular
+for M > 0 and Λ = 0. No extension through a horizon or distributional source
+at r = 0 is asserted.
+
+These modules use G = c = 1, Gaussian charge, signature (−,+,+,+), orientation
+(t,x¹,x²,x³) and Fᵢ₀ = Eᵢ in a local inertial frame. With w = √(−det g)
+the coordinate action density is w(JⁱAᵢ − FᵢⱼFⁱʲ/(16π)).
+The field, metric and orbit conventions follow
+[EMKit's field calculation](https://github.com/TonyXTYan/EMKit/blob/69ef03b/js/maxwell.js)
+and [GRKit's Kerr–Newman geodesics](https://github.com/TonyXTYan/GRKit/blob/0a15a86/lean/GRKitChecks/Kerr.lean).
+The proofs import Physlib's chart derivatives and
+[spherical curvature](https://github.com/TonyXTYan/physlib/blob/9e41c325/PhyslibAlpha/Relativity/General/Metrics/Spherical/ReissnerNordstromDeSitter.lean)
+directly. They concern real-valued continuum models and specified discrete updates.
+The implementations in the kits have their own numerical checks.
+
+| Question | Proof and assumptions |
+| --- | --- |
+| How does the action give Maxwell's equations? | [Fields](docs/PhyslibElectromagnetism/Curved/Basic.md) and [variation](docs/PhyslibElectromagnetism/Curved/Variation.md) give gauge invariance, d²A = 0 for C² potentials and an exact quadratic perturbation. [Stationarity](docs/PhyslibElectromagnetism/Curved/Action.md) under smooth component tests of compact support in an open chart is equivalent to ∂ᵢ(wFⁱʲ) = −4πwJʲ. This uses continuous w, inverse metric and current density, C¹ field density and the stated symmetries. The [dual](docs/PhyslibElectromagnetism/Curved/Dual.md) gives the four components of d⋆F. |
+| Where does the source of curvature come from? | [Metric variation](docs/PhyslibElectromagnetism/Curved/Hilbert.md) differentiates the source-free Maxwell density, including the determinant, along every inverse-metric test v ⊗ v. [Balance](docs/PhyslibElectromagnetism/Curved/Balance.md) gives the trace and local exchange with matter and geometry. [Radial fields](docs/PhyslibElectromagnetism/Curved/Radial.md) derive Fᵣₜ = Q/r² and the volume. [Source](docs/PhyslibElectromagnetism/Curved/Source.md) identifies the metric derivative directly with the Reissner–Nordström Einstein tensor. The gravitational equation itself is the input law. |
+| What changes with spin and particle charge? | [Kerr–Newman](docs/PhyslibElectromagnetism/Curved/Rotating.md) verifies the source-free Maxwell equations and metric volume in the regular cosine chart u = cos θ. Here the rotating metric is prescribed. [Minimal coupling](docs/PhyslibElectromagnetism/Curved/Charged.md) gives the Lorentz equation, constant norm, cyclic momenta and Hamiltonian for a test particle. [Separation](docs/PhyslibElectromagnetism/Curved/Orbits.md) gives the charged radial shift −qQr and Carter conservation along the stated Hamiltonian flow. No self-force is included. |
+| How does a wave become a ray? | [Geometric optics](docs/PhyslibElectromagnetism/Curved/GeometricOptics.md) expands the exact Maxwell residual for a smooth oscillating potential. Where the leading field is nonzero and the residual tends to zero in every phase, the wave covector is null and transverse. On such a neighbourhood with a smooth metric and inverse the rays obey Hamilton's equations, polarisation transports modulo longitudinal gauge and photon current is conserved. |
+| What is known beyond rays? | [Schwarzschild scattering](docs/PhyslibElectromagnetism/Curved/Scattering.md) reduces a separated odd dipole with harmonic time dependence to the spin-one radial equation at non-nodes. The conserved radial current gives a power balance for exterior solutions with specified incident and reflected limits and no outgoing horizon power. The angular barrier peaks at r = 3M. The existence of those scattering states is left open. |
+| What evolves on a spatial slice? | [Evolution](docs/PhyslibElectromagnetism/Curved/Evolution.md) derives the 3+1 equations from the action and propagates both constraints under smoothness and continuity. [Plasma](docs/PhyslibElectromagnetism/Curved/Plasma.md) treats force-free currents, magnetic dominance, ideal conductivity and induction. [Ideal fluid stress](docs/PhyslibElectromagnetism/Curved/Fluid.md) gives the pressure and tension in a comoving orthonormal frame and the exchange law in a cyclic coordinate. The perfect fluid law is an input. An equation of state and coupled fluid and metric evolution remain open. |
+| When does the discretisation converge? | [Numerics](docs/PhyslibElectromagnetism/Curved/Numerics.md) links static diagonal metric samples to a weighted staggered scheme using [Yee energy](docs/PhyslibElectromagnetism/Volume/Yee.md). Under adjoint curls, a uniform strict Courant bound, bounded times, initial order p > 0 and local increment order p+1, both weighted field errors vanish on refining grids. A single mode has a proved second-order time error. The general estimate requires spatial consistency as an input. |
 
 ### Three-dimensional fields
 
