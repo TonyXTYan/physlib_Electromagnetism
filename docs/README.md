@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1357 theorems and 837 definitions (with structures and instances) in
-244 files.
+1466 theorems and 887 definitions (with structures and instances) in
+258 files.
 
 **How to find something**
 
@@ -288,7 +288,21 @@ they are out of date.
 
 `Optics/`
 
+- [Coherence from incident field overlap](PhyslibElectromagnetism/Optics/Coherence.md): `PhyslibElectromagnetism.Optics.Coherence`, 5 theorems, 1 definition
+- [Single-mode photon detection and emission](PhyslibElectromagnetism/Optics/Detection.md): `PhyslibElectromagnetism.Optics.Detection`, 19 theorems, 14 definitions
+- [From a planar Maxwell field to a driven two-level atom](PhyslibElectromagnetism/Optics/DipoleDrive.md): `PhyslibElectromagnetism.Optics.DipoleDrive`, 2 theorems, 1 definition
+- [Trajectory error for fast polarisation elimination](PhyslibElectromagnetism/Optics/Elimination.md): `PhyslibElectromagnetism.Optics.Elimination`, 8 theorems, 2 definitions
+- [Passive two-mirror cavity](PhyslibElectromagnetism/Optics/Etalon.md): `PhyslibElectromagnetism.Optics.Etalon`, 9 theorems, 3 definitions
 - [Two-sided Fresnel scattering in a fixed tangential basis](PhyslibElectromagnetism/Optics/Fresnel.md): `PhyslibElectromagnetism.Optics.Fresnel`, 5 theorems, 1 definition
+- [A Gaussian solution of the paraxial wave equation](PhyslibElectromagnetism/Optics/Gaussian.md): `PhyslibElectromagnetism.Optics.Gaussian`, 6 theorems, 3 definitions
+- [Two-path interference](PhyslibElectromagnetism/Optics/Interference.md): `PhyslibElectromagnetism.Optics.Interference`, 7 theorems, 1 definition
+- [Class-B laser dynamics with spatial saturation](PhyslibElectromagnetism/Optics/Laser.md): `PhyslibElectromagnetism.Optics.Laser`, 7 theorems, 0 definitions
+- [From three-dimensional Maxwell fields to a slab](PhyslibElectromagnetism/Optics/Maxwell3D.md): `PhyslibElectromagnetism.Optics.Maxwell3D`, 11 theorems, 9 definitions
+- [Airy reflection from a differential Maxwell boundary problem](PhyslibElectromagnetism/Optics/MaxwellSlab.md): `PhyslibElectromagnetism.Optics.MaxwellSlab`, 8 theorems, 3 definitions
+- [From a two-level dissipative generator to the class-B equations](PhyslibElectromagnetism/Optics/Medium.md): `PhyslibElectromagnetism.Optics.Medium`, 7 theorems, 3 definitions
+- [Resonant dipole coupling and repeated interactions](PhyslibElectromagnetism/Optics/Microscopic.md): `PhyslibElectromagnetism.Optics.Microscopic`, 13 theorems, 9 definitions
+- [Forward angular spectra and the paraxial approximation](PhyslibElectromagnetism/Optics/Paraxial.md): `PhyslibElectromagnetism.Optics.Paraxial`, 5 theorems, 1 definition
+- [A family of oblique plane waves](PhyslibElectromagnetism/Optics/PlaneWave.md): `PhyslibElectromagnetism.Optics.PlaneWave`, 2 theorems, 0 definitions
 
 `Radiation/`
 
