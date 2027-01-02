@@ -45,4 +45,3 @@ import PhyslibElectromagnetism.Volume.NearFar
 import PhyslibElectromagnetism.Volume.Adjoint
 import PhyslibElectromagnetism.Models.Dirichlet
 import PhyslibElectromagnetism.Models.Induction
-import PhyslibElectromagnetism.Models.Convergence

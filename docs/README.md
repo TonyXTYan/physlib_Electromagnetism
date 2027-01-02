@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-186 theorems and 68 definitions (with structures and instances) in
-44 files.
+180 theorems and 67 definitions (with structures and instances) in
+43 files.
 
 **How to find something**
 
@@ -59,7 +59,6 @@ they are out of date.
 
 `Models/`
 
-- [Finite-time convergence of the staggered vacuum Yee scheme](PhyslibElectromagnetism/Models/Convergence.md): `PhyslibElectromagnetism.Models.Convergence`, 6 theorems, 1 definition
 - [Electrostatic Dirichlet data](PhyslibElectromagnetism/Models/Dirichlet.md): `PhyslibElectromagnetism.Models.Dirichlet`, 4 theorems, 1 definition
 - [Continuum balances for one-dimensional dispersive propagation](PhyslibElectromagnetism/Models/FDTD.md): `PhyslibElectromagnetism.Models.FDTD`, 3 theorems, 1 definition
 - [Reciprocal inductive circuits](PhyslibElectromagnetism/Models/Induction.md): `PhyslibElectromagnetism.Models.Induction`, 3 theorems, 1 definition

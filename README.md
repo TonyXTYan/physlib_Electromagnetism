@@ -49,7 +49,7 @@ local curl equations. The energy balance is pointwise. It makes no assertion abo
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
 
-### Boundary values, induction and convergence
+### Boundary values and induction
 
 * [Dirichlet data](docs/PhyslibElectromagnetism/Models/Dirichlet.md) determine
   the initial displacement of a planar dielectric stack with prescribed
@@ -62,15 +62,6 @@ test suite checks particular discretisations and floating-point implementations.
   reciprocal mutual inductance. Strictly subcritical coupling gives
   positive magnetic energy. The midpoint circuit equations split work
   exactly between Joule heat and change in magnetic energy.
-* [Cavity convergence](docs/PhyslibElectromagnetism/Models/Convergence.md)
-  treats a single transverse vacuum mode on a staggered Yee grid between
-  perfect conductors. Set u = k Δz / 2 in [0, 1/2] and S = c Δt / Δz in
-  [0, 1]. The spatial differences preserve the mode. Comparing 2 S sin u
-  with 2 sin(S u) gives a cubic defect. A modified energy estimate yields
-  at most 4 n u³ total amplitude error after n steps with exact staggered
-  initial data. For fixed k, positive S and bounded physical time this
-  is second order in Δz. The theorem excludes roundoff, general initial
-  data, absorbing boundaries and dispersive media.
 
 ### Three-dimensional fields
 
