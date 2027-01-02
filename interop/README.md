@@ -69,17 +69,17 @@ that snapshot. The combined project itself was added later.
 
 | Sibling | Reusable modules | Model inputs |
 | --- | --- | --- |
-| [Cold Atoms](https://github.com/TonyXTYan/physlib_ColdAtoms/tree/4d03e37fd69c27108ab747ef6037fd1bad694506) | [`Scattering.VacuumPhotons`](https://github.com/TonyXTYan/physlib_ColdAtoms/blob/4d03e37fd69c27108ab747ef6037fd1bad694506/PhyslibColdAtoms/Scattering/VacuumPhotons.lean) | Positive carrier frequencies, ħ > 0 and a separate orthogonal frame per photon. A prescribed laser envelope needs its own field proof. |
-| [Quantum Mechanics](https://github.com/TonyXTYan/physlib_QuantumMechanics/tree/3a5d6bd1789f89443dbb70a16c178697c05bd76e) | [`Dynamics.HarmonicDrive`](https://github.com/TonyXTYan/physlib_QuantumMechanics/blob/3a5d6bd1789f89443dbb70a16c178697c05bd76e/PhyslibQuantumMechanics/Dynamics/HarmonicDrive.lean) | Signed dipole law and rotating-wave equations. The pulse estimate retains the detuning and intensity assumptions. |
-| [Quantum Optics](https://github.com/TonyXTYan/physlib_QuantumOptics/tree/ff4fde0b99f6825054b4961bfd4bc2ff5dd9c89a) | [`Analysis.Phasor`](https://github.com/TonyXTYan/physlib_QuantumOptics/blob/ff4fde0b99f6825054b4961bfd4bc2ff5dd9c89a/PhyslibQuantumOptics/Analysis/Phasor.lean) | Componentwise C² regularity for one field and differentiability of the other. Continuation assumes a preconnected open set. |
+| [Cold Atoms](https://github.com/TonyXTYan/physlib_ColdAtoms/tree/16f4ac2f4868f4811c19c515d33295c61b10c761) | [`Scattering.VacuumPhotons`](https://github.com/TonyXTYan/physlib_ColdAtoms/blob/16f4ac2f4868f4811c19c515d33295c61b10c761/PhyslibColdAtoms/Scattering/VacuumPhotons.lean) | Positive carrier frequencies, ħ > 0 and a separate orthogonal frame per photon. A prescribed laser envelope needs its own field proof. |
+| [Quantum Mechanics](https://github.com/TonyXTYan/physlib_QuantumMechanics/tree/e0db03bca015c7c6741b94e64cac0637aa2cb726) | [`Dynamics.HarmonicDrive`](https://github.com/TonyXTYan/physlib_QuantumMechanics/blob/e0db03bca015c7c6741b94e64cac0637aa2cb726/PhyslibQuantumMechanics/Dynamics/HarmonicDrive.lean) | Signed dipole law and rotating-wave equations. The pulse estimate retains the detuning and intensity assumptions. |
+| [Quantum Optics](https://github.com/TonyXTYan/physlib_QuantumOptics/tree/05b5c389dc5180f4465042b53f22936c537b31d9) | [`Analysis.Phasor`](https://github.com/TonyXTYan/physlib_QuantumOptics/blob/05b5c389dc5180f4465042b53f22936c537b31d9/PhyslibQuantumOptics/Analysis/Phasor.lean) | Componentwise C² regularity for one field and differentiability of the other. Continuation assumes a preconnected open set. |
 | [Relativity](https://github.com/TonyXTYan/physlib_Relativity/tree/b8e828607b2e510436d29cfbee98444ccc87c0bf) | [`SR.PlaneWave`](https://github.com/TonyXTYan/physlib_Relativity/blob/b8e828607b2e510436d29cfbee98444ccc87c0bf/PhysLibRelativity/SR/PlaneWave.lean) | Positive angular frequency, a unit direction and a subluminal boost. Polarisation is separate. |
-| [Statistical Mechanics](https://github.com/TonyXTYan/physlib_StatisticalMechanics/tree/0a64fca12bd5d7ad2f8bb893ddeda8715926738b) | [`Ensembles.PhotonMode`](https://github.com/TonyXTYan/physlib_StatisticalMechanics/blob/0a64fca12bd5d7ad2f8bb893ddeda8715926738b/PhyslibStatisticalMechanics/Ensembles/PhotonMode.lean) | A positive-frequency mode at positive temperature. The free energy comparison assumes a finite mean energy. |
+| [Statistical Mechanics](https://github.com/TonyXTYan/physlib_StatisticalMechanics/tree/d0f7cf2c0a31cdfcfb4b7f4eb96056b70dd62385) | [`Ensembles.PhotonMode`](https://github.com/TonyXTYan/physlib_StatisticalMechanics/blob/d0f7cf2c0a31cdfcfb4b7f4eb96056b70dd62385/PhyslibStatisticalMechanics/Ensembles/PhotonMode.lean) | A positive-frequency mode at positive temperature. The free energy comparison assumes a finite mean energy. |
 
 Run these commands from the Electromagnetism root. The local path requirements in
 [the project](combined/lakefile.toml) let Lake rebuild the dependants of the proposed
-revisions without changing the six standalone lockfiles. In particular, Cold Atoms
-on its own still pins Quantum Mechanics `399f56f8` and Statistical Mechanics `88681a51`.
-The warnings about those two checkouts are expected with the revisions above.
+revisions without changing the six standalone lockfiles. Cold Atoms and Quantum Optics
+use the same Quantum Mechanics commit. Cold Atoms also pins the Statistical
+Mechanics revision in the table.
 
 ```sh
 python3 -B interop/family.py ..
