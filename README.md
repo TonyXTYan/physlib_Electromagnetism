@@ -50,6 +50,20 @@ local curl equations. The energy balance is pointwise. It makes no assertion abo
 an integral across a material interface. A separate [EMKit](https://github.com/TonyXTYan/EMKit)
 test suite checks particular discretisations and floating-point implementations.
 
+### Boundary values and induction
+
+* [Dirichlet data](docs/PhyslibElectromagnetism/Models/Dirichlet.md) determine
+  the initial displacement of a planar dielectric stack with prescribed
+  interface charges. For the square-grid Poisson stencil, a positive
+  comparison function converts an absolute residual bound δ in volts to
+  an error bound δ(1 + x(N−x)/2) at column x between 0 and N. The same
+  argument gives uniqueness at zero residual. Existence is separate.
+* [Coupled coils](docs/PhyslibElectromagnetism/Models/Induction.md) use the
+  negative rate of flux linkage, positive self-inductances and signed
+  reciprocal mutual inductance. Strictly subcritical coupling gives
+  positive magnetic energy. The midpoint circuit equations split work
+  exactly between Joule heat and change in magnetic energy.
+
 ### Optical cavities, interferometers and laser dynamics
 
 | Model | What follows from the assumptions |

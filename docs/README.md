@@ -1,8 +1,8 @@
 # PhyslibElectromagnetism: reference in plain text
 
 Start here to look up what this library proves without running Lean or opening a browser. It covers
-1466 theorems and 887 definitions (with structures and instances) in
-258 files.
+1473 theorems and 889 definitions (with structures and instances) in
+260 files.
 
 **How to find something**
 
@@ -265,7 +265,9 @@ they are out of date.
 
 `Models/`
 
+- [Electrostatic Dirichlet data](PhyslibElectromagnetism/Models/Dirichlet.md): `PhyslibElectromagnetism.Models.Dirichlet`, 4 theorems, 1 definition
 - [Continuum balances for one-dimensional dispersive propagation](PhyslibElectromagnetism/Models/FDTD.md): `PhyslibElectromagnetism.Models.FDTD`, 3 theorems, 1 definition
+- [Reciprocal inductive circuits](PhyslibElectromagnetism/Models/Induction.md): `PhyslibElectromagnetism.Models.Induction`, 3 theorems, 1 definition
 - [Steady filament currents in vacuum](PhyslibElectromagnetism/Models/Magnetostatics.md): `PhyslibElectromagnetism.Models.Magnetostatics`, 3 theorems, 2 definitions
 - [Passive electric oscillators](PhyslibElectromagnetism/Models/Materials.md): `PhyslibElectromagnetism.Models.Materials`, 5 theorems, 2 definitions
 - [Bloch propagation and waveguide cutoff](PhyslibElectromagnetism/Models/Modes.md): `PhyslibElectromagnetism.Models.Modes`, 4 theorems, 0 definitions

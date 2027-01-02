@@ -43,6 +43,8 @@ import PhyslibElectromagnetism.Volume.UnitCells
 import PhyslibElectromagnetism.Volume.Ports
 import PhyslibElectromagnetism.Volume.NearFar
 import PhyslibElectromagnetism.Volume.Adjoint
+import PhyslibElectromagnetism.Models.Dirichlet
+import PhyslibElectromagnetism.Models.Induction
 import PhyslibElectromagnetism.Optics.Etalon
 import PhyslibElectromagnetism.Optics.Interference
 import PhyslibElectromagnetism.Optics.Laser
