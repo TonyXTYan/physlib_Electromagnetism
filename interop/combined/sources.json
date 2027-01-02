@@ -20,7 +20,7 @@
   "PhyslibColdAtoms": {
     "name": "Cold Atoms",
     "repo": "TonyXTYan/physlib_ColdAtoms",
-    "rev": "4d03e37fd69c27108ab747ef6037fd1bad694506",
+    "rev": "16f4ac2f4868f4811c19c515d33295c61b10c761",
     "licence": "Apache-2.0",
     "reviewed": {
       "LICENSE": "8dada3edaf50dbc082c9a125058f25def75e625a"
@@ -38,7 +38,7 @@
   "PhyslibQuantumMechanics": {
     "name": "Quantum Mechanics",
     "repo": "TonyXTYan/physlib_QuantumMechanics",
-    "rev": "3a5d6bd1789f89443dbb70a16c178697c05bd76e",
+    "rev": "e0db03bca015c7c6741b94e64cac0637aa2cb726",
     "licence": "Apache-2.0",
     "reviewed": {
       "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7"
@@ -47,7 +47,7 @@
   "PhyslibQuantumOptics": {
     "name": "Quantum Optics",
     "repo": "TonyXTYan/physlib_QuantumOptics",
-    "rev": "ff4fde0b99f6825054b4961bfd4bc2ff5dd9c89a",
+    "rev": "05b5c389dc5180f4465042b53f22936c537b31d9",
     "licence": "Apache-2.0",
     "reviewed": {
       "LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7"
@@ -65,7 +65,7 @@
   "PhyslibStatisticalMechanics": {
     "name": "Statistical Mechanics",
     "repo": "TonyXTYan/physlib_StatisticalMechanics",
-    "rev": "0a64fca12bd5d7ad2f8bb893ddeda8715926738b",
+    "rev": "d0f7cf2c0a31cdfcfb4b7f4eb96056b70dd62385",
     "licence": "Apache-2.0",
     "reviewed": {
       "LICENSE": "8dada3edaf50dbc082c9a125058f25def75e625a"
